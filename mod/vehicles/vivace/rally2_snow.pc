@@ -110,7 +110,7 @@
   "vivace_finaldrive_F": "vivace_finaldrive_F_race",
   "vivace_finaldrive_R": "vivace_finaldrive_R_race",
   "vivace_flywheel": "vivace_flywheel_race",
-  "vivace_fueltank": "vivace_fueltank_works_rally2",
+  "vivace_fueltank": "vivace_fueltank_cell_rally2",
   "vivace_gauges": "vivace_gauges_race",
   "vivace_glass_F": "vivace_glass_F_lightweight",
   "vivace_halfshaft_F": "vivace_halfshaft_F",
@@ -182,10 +182,10 @@
   "wheel_R_5": "wheel_cherrier_rally2_gravel_15x7_R",
   "vivace_trunk_load": "cherrier_rally2_boot_1_spare_snow",
   "vivace_grille_wide": "vivace_grille_wide_works_rally2_grey",
+  "cherrier_rally2_tools": "cherrier_rally2_tools_on_cell",
   "vivace_rallylights": "vivace_rallylights_works_rally2",
   "cherrier_rally2_corner_lights": "cherrier_rally2_corner_lights_works",
   "cherrier_rally2_brake_scoops": "cherrier_rally2_brake_scoops_works",
-  "cherrier_rally2_cabin_kit": "cherrier_rally2_cabin_kit",
-  "cherrier_rally2_tools": "cherrier_rally2_tools"
+  "cherrier_rally2_cabin_kit": "cherrier_rally2_cabin_kit"
  }
 }

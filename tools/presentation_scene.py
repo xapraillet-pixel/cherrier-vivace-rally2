@@ -42,6 +42,13 @@ for p, n, o, ov, pr in pos:
     ar = '_R_' in p or p.endswith('_R')
     if p.startswith(('wheel_', 'tire_')): t = np.array([t[0] + np.sign(t[0])*.38, 1.338 if ar else -1.342, ZR[ar]])
     elif p.startswith('vivace_brake_') and o: t = t + [0, 0, ZR[ar] - .32]
+    if p == 'cherrier_rally2_race_seat':                                                  # un seul modele, pose dans les deux emplacements : deplacements de chaque emplacement, comme jb.build
+        for q in O:
+            for s_, d_, o_ in jb.slots_of(P[q]):
+                if pc['parts'].get(s_, d_) != p: continue
+                m_ = o_.get('nodeMove', {}); a_ = np.radians(-o_.get('nodeRotate1', {}).get('x', 0)); Rs = np.array([[1, 0, 0], [0, np.cos(a_), np.sin(a_)], [0, -np.sin(a_), np.cos(a_)]])
+                pose(p, n, Rs @ R, Rs @ t + np.array([m_.get(k_, 0) for k_ in 'xyz'], float), ov)
+        continue
     pose(p, n, R, t, ov)
 np.savez(T + 'scene_%s.npz' % cfg, **D); us = {k.split('|')[2] for k in D}; print(i, 'morceaux,', sum(len(D[k]) for k in D if k[-1] == 'p')//3, 'triangles ; introuvables', sorted(set(manque)))
 # ---- matieres

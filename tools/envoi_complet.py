@@ -2,7 +2,7 @@
 import os, sys, json, shutil, glob, time, runpy
 I = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, I); R = I + '/../'; import montage as M, controle as C, jb, coffre_options as K
 BASE = os.environ.get('BASE') or 'D:/rallye2_envoi_' + time.strftime('%m%d_%H%M'); S = BASE + '/cherrier_rally2'; V = S + '/vehicles/vivace'; assert not os.path.exists(BASE), 'deja la'
-LOTS = [d for d in ('D:/rallye2_arceau/a_monter', 'D:/rallye2_sieges/a_monter', R + '3D/montage_ext', R + '3D/montage_calandre', R + '3D/montage_calandre_haut', R + '3D/montage_rampe', R + '3D/montage_freins', R + '3D/montage_jantes', R + '3D/montage_pneus_neige', R + '3D/montage_chaleur') if os.path.isdir(d) and os.path.basename(d) not in os.environ.get('SANS', '').split(',')]
+LOTS = [d for d in ('D:/rallye2_arceau/a_monter', 'D:/rallye2_sieges/a_monter', R + '3D/montage_ext', R + '3D/montage_reservoir', R + '3D/montage_calandre', R + '3D/montage_calandre_haut', R + '3D/montage_rampe', R + '3D/montage_freins', R + '3D/montage_jantes', R + '3D/montage_pneus_neige', R + '3D/montage_chaleur') if os.path.isdir(d) and os.path.basename(d) not in os.environ.get('SANS', '').split(',')]
 shutil.copytree(R + 'Mod/cherrier_rally2', S); FIXE = {}
 for d in LOTS:
     n = 0
