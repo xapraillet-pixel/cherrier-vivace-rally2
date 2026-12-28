@@ -33,7 +33,7 @@ def maillages():
     for f, g in M.items():
         for m in list(g): g[m] = plats(g[m])
         if DEDANS in f and f[len(DEDANS):] in ('bumper_F', 'bumper_R', 'sill_L', 'sill_R'): noircit(g)
-        if f.endswith('quarterpanels'): import ext_trappe; ext_trappe.trappe(g, uv_noir, PRE + 'trim')      # trappe a essence (L11)
+        # trappe a essence (ext_trappe.py) retiree le 28/12/2026 : reservoir dans l'habitacle (le pilote d'essai), aucune trappe sur les photos
         if 'wheelhouse_rear' in f: envers(g, PRE + 'trim', slice(None))                      # ecran de passage de roue : d'en dessous on voyait la protection arriere au travers (J8)
         if 'door_R' in f: double(g, 1 if f.endswith('L') else -1)
     return M

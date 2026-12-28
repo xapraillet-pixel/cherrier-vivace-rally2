@@ -70,9 +70,10 @@ def attaches(d, table):                                                         
     assert n, table
 def officiel_panneaux(D):
     # Demande du pilote d'essai du 28/12/2026 : memes deformations que la voiture de rallye du jeu dans le meme choc (Outils/choc_compare.py). Le pare-chocs arriere avait des attaches deux fois plus faibles (J7) et partait sur un choc avant (K16).
-    for k in ('vivace_bumper_R_works_rally2',): attaches(D[k], {(2400, 6200): (4750, 12500), (1600, 4200): (2750, 8500), (1400, 4800): (2150, 12500)})
-    lame(D['vivace_bumper_F_works_rally2']); capot(D['vivace_hood_works_rally2'])
-def officiel_rampe(D): lame(D['vivace_bumper_F_works_rally2_ducts']); capot(D['vivace_hood_works_rally2_night'])
+    for k in ('vivace_bumper_R_works_rally2',): attaches(D[k], {(2400, 6200): (2600, 9400), (1600, 4200): (1500, 6400), (1400, 4800): (1200, 9400)})
+    lame(D['vivace_bumper_F_works_rally2']); avant(D['vivace_bumper_F_works_rally2']); capot(D['vivace_hood_works_rally2'])
+def officiel_rampe(D): rampe(D); lame(D['vivace_bumper_F_works_rally2_ducts']); avant(D['vivace_bumper_F_works_rally2_ducts']); capot(D['vivace_hood_works_rally2_night'])
+def avant(d): attaches(d, {(2750, 8500): (1700, 6400), (2150, 12500): (1300, 9400), (4750, 12500): (2900, 9400)})      # plie plus tot, casse a 3 fois le pli ou plus
 def lame(d): attaches(d, {(1500, 3800): (6100, 9800)})                                    # attaches de la lame du jeu
 def capot(d):
     # Pli et casse du capot en carbone du jeu ; verrous a 8 000 N comme les siens (ils pliaient a 2 500). La raideur reste a 701 000 N/m : a 301 000, le capot se plissait davantage, a cause de la rampe qui touche en premier.
@@ -83,7 +84,20 @@ def capot(d):
             if r.get('beamDeform') == 20000 and r.get('beamStrength') == 40000: r['beamDeform'], r['beamStrength'] = 15000, 55000; n += 1
             if r.get('beamDeform') == 10000 and r.get('beamStrength') == 35000: r['beamStrength'] = 45000
     assert n >= 2, n
-def officiel_aileron(D): attaches(D['vivace_spoiler_works_rally2'], {(1800, 4500): (6000, 8000), (1200, 3500): (2000, 8000)})
+def officiel_aileron(D): attaches(D['vivace_spoiler_works_rally2'], {(1800, 4500): (700, 1600), (1200, 3500): (700, 1600)})        # 3e essai : « du mal a s'arracher » ; part sur un choc arriere a 50 km/h (calcule)
+def rampe(D):                                                                              # 3e essai (L8) : ne lachait dans aucun choc calcule ; ici elle part a 50 km/h de face et tient a 25
+    n = 0
+    for d in D.values():
+        for r in d.get('beams', [])[1:]:
+            if isinstance(r, dict) and r.get('beamDeform') == 5000 and r.get('beamStrength') == 10000: r['beamDeform'], r['beamStrength'] = 700, 1500; n += 1
+    assert n, 'rampe'
+def jantes(D):
+    # 3e essai (L9) : meme pli que le jeu, elles ne se voilaient pas. Pli abaisse, raideur et casse inchangees : la jante plie sur 2 a 5 points au lieu de casser. Rien ne plie a 35 kN reparti (reception).
+    n = 0
+    for d in D.values():
+        for r in d.get('pressureWheels', [])[1:]:
+            if isinstance(r, dict) and r.get('hubBeamDeform') in (56500, 43600): r['hubBeamDeform'] = {56500: 24000, 43600: 21000}[r['hubBeamDeform']]; n += 1
+    assert n >= 4, n
 GOUSSETS = [((.571, -.307, 1.199), (.5625, -.270, 1.246), 0.), ((.440, .436, 1.349), (.472, .462, 1.352), .75)]         # centre du gousset (cote gauche), sa soudure, reduction (0 = retire)
 def goussets(V):
     # Tole d'angle entre montant et jambe : 10,5 cm, rigide, sa pointe restait en l'air quand le tube pliait (4 a 6 cm au poteau et au tonneau ; vu en jeu). Raccourcie assez pour suivre, elle serait cachee entre les deux tubes : retiree.
@@ -105,7 +119,7 @@ def goussets(V):
     for x, q, o in TR:
         q = q[[R[i] not in morts for i in q[:, 0, o]]]; ap += len(q); y = re.sub(r'<p>[^<]*', '<p>' + ' '.join(map(str, q.ravel())), x); y = re.sub(r'(<triangles\b[^>]*count=")\d+', r'\g<1>%d' % len(q), y); H = H.replace(x, y)
     open(f, 'w', encoding='utf8', newline='\n').write(t[:a] + H + t[b:]); print('physique : goussets, centre a', ['%.0f mm' % (1000*d) for d, _ in vus], ';', av, '->', ap, 'triangles')
-PASSES = {'vivace_rally2_panels.jbeam': officiel_panneaux, 'vivace_rally2_lamps.jbeam': officiel_rampe, 'vivace_rally2_exterior.jbeam': officiel_aileron, 'vivace_rally2_underbody.jbeam': protections, 'vivace_rally2_cockpit.jbeam': baquets, 'vivace_rally2_engine.jbeam': lambda D: (echangeur(D), bang(D))}
+PASSES = {'vivace_rally2_wheels.jbeam': jantes, 'vivace_rally2_panels.jbeam': officiel_panneaux, 'vivace_rally2_lamps.jbeam': officiel_rampe, 'vivace_rally2_exterior.jbeam': officiel_aileron, 'vivace_rally2_underbody.jbeam': protections, 'vivace_rally2_cockpit.jbeam': baquets, 'vivace_rally2_engine.jbeam': lambda D: (echangeur(D), bang(D))}
 def poser(V):
     assert 'Mod' not in os.path.normpath(V).split(os.sep), 'jamais sur Mod/'
     for f, p in PASSES.items():

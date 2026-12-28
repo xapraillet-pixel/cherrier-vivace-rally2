@@ -13,7 +13,7 @@ for q in PR:
         P = BA @ T[k] + nf[k]*.0006
         for d in DIR[DIR @ nf[k] > .08]:
             if any(arb.ray_cast(p, d, .45)[0] is None for p in P): vu[k] = True; break
-    q.vu = vu
+    q.vu = vu | getattr(q, 'garde', False)                                               # mousses : gardees entieres
 for q in PR:                                                                             # pieces repetees : memes faces gardees partout
     F_ = [k for k in PR if getattr(q, 'part', None) and getattr(k, 'part', 0) == q.part and len(k.vu) == len(q.vu)] or [q]; q.v2 = np.any([k.vu for k in F_], 0)
 for q in PR: T, N, C, U = q.t; vu = q.v2; avant += len(T); apres += vu.sum(); q.t = (T[vu], N[vu], C[vu], U[vu])

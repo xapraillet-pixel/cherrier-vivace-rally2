@@ -21,5 +21,6 @@ if __name__ == '__main__':
     for s in J:
         n = PRE + s; t = lambda q: '/vehicles/vivace/%s_%s.png' % (n, q)
         mt[n] = {'name': n, 'mapTo': n, 'class': 'Material', 'persistentId': str(uuid.uuid5(uuid.NAMESPACE_URL, 'raceware/' + n)), 'Stages': [{'metallicFactor': 0, 'roughnessFactor': 1, 'pixelSpecular': True, 'baseColorMap': t('b.color'), 'normalMap': t('nm.normal'), 'roughnessMap': t('r.data')}, {}, {}, {}], 'dynamicCubemap': True, 'materialTag0': 'beamng', 'materialTag1': 'vehicle', 'translucentBlendOp': 'None', 'version': 1.5}
-    json.dump(mt, open(OUT + '/cherrier_rally2_wheels.materials.json', 'w', newline='\n'), indent=2); ER.ecrit(pieces(), OUT + '/vivace_rally2_wheels.jbeam')
-    json.dump({c: {'wheel_%s_5' % W: nom(s, W) for W in 'FR'} for c, s in (('gravel', 'gravel'), ('asphalt', 'tarmac'))}, open(OUT + '/configuration.json', 'w'), indent=1); n = {k: len(g[k][0]) for k, g in M.items()}; json.dump({'triangles': n}, open(OUT + '/triangles.json', 'w'), indent=1); print(n, 'sommets', nv, 'matieres', ms)
+    json.dump(mt, open(OUT + '/cherrier_rally2_wheels.materials.json', 'w', newline='\n'), indent=2); 
+    if '--jbeam' in sys.argv or not os.path.exists(OUT + '/vivace_rally2_wheels.jbeam'): ER.ecrit(pieces(), OUT + '/vivace_rally2_wheels.jbeam')      # le JBeam des roues appartient a la session Physique : pas reecrit sans --jbeam
+    json.dump({c: {'wheel_%s_5' % W: nom(s, W) for W in 'FR'} for c, s in (('gravel', 'gravel'), ('asphalt', 'tarmac'))}, open(OUT + '/configuration.json', 'w'), indent=1); n = {k: len(q[0]) for k, g in M.items() for q in g.values()}; json.dump({'triangles': n}, open(OUT + '/triangles.json', 'w'), indent=1); print(n, 'sommets', nv, 'matieres', ms)

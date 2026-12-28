@@ -15,7 +15,7 @@
    {
     "ambientOcclusionMap": "/vehicles/vivace/vivace_main_ao.data.png",
     "baseColorMap": "/vehicles/vivace/cherrier_rally2_works_b.color.png",
-    "clearCoatFactor": 1,
+    "clearCoatFactor": 0.3,
     "clearCoatMap": "/vehicles/vivace/vivace_main_cc.data.png",
     "colorPaletteMap": "/vehicles/vivace/cherrier_rally2_works_p.color.png",
     "colorPaletteMapUseUV": 1,

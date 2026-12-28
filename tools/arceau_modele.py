@@ -31,7 +31,7 @@ def tubes():                                                                    
     return o + [(n, axe(P), RS if 'croix' not in n else RS) for n, P in TR.items()]
 # ---------------------------------------------------------------- tubes : anneaux seulement aux coudes et aux jonctions, comme l'arceau du jeu. Chaque anneau suit un point de caisse different : un anneau au milieu
 # d'un tube droit le fait zigzaguer au choc (mesure le 27/12/2026, Outils/arceau_choc.py). Une gaine ou une mousse garde les anneaux du tube qu'elle habille.
-GAINES = [('porte_h', 1, -.735, -.266), ('montant', 1, .04, .36), ('toit', 1, .045, .385), ('principal', 0, .10, .43), ('pare_brise', 0, .14, .39)]      # 1 a 4 : mousses de tete, places relevees sur la photo Skoda (References/skoda_sieges.jpg)
+GAINES = [('porte_h', 1, -.735, -.266), ('montant', 1, .14, .36), ('toit', 1, .0, .385), ('principal', 0, .10, .43)]      # 1 a 3 : mousses au-dessus des tetes (demande du pilote d'essai), places relevees sur la photo Skoda (References/skoda_sieges.jpg)
 #                         # tube, axe, debut, fin
 TOLE = (-.27, -.075, .13)                                                                # bords et milieu de la tole de porte
 def _axe(n, s): return tubes()[0][1] if n == 'principal' else axe(TR[n]) if n in TR else axe(AX[n] if s > 0 else M(AX[n]))
@@ -186,8 +186,11 @@ def mousses():
         C, K = gaine(i, s, tol); q = tube(p, None, r, 16, C=C, mat='mousse', base=K); L = q.long; [q.bague('noir', f, .008, 1.0, .0012) for f in (.06, .35, .65, .94)]
         d0, d1 = unit(C[0] - C[1]), unit(C[-1] - C[-2])
         for o, d in ((C[0], d0), (C[-1], d1)): p.L[-1].dtour('mousse', o, d, [(0, r), (.0004, r), (.0004, RS)], 40, 0)
+        q.garde = True; g_, _ = anneaux(C, np.full(len(C), r/np.cos(np.pi/16)**.5), 16)                             # bouts fermes, et aucune face retiree a la cuisson
+        for e, c, d in ((g_[0], C[0], d0), (g_[-1], C[-1], d1)):
+            G = [c + (e - c)*RS*.95/r, e]; n = np.cross(G[1][0] - G[0][0], G[0][1] - G[0][0]); b = p._p(None); b.garde = True; b.bande('mousse', G if n @ d < 0 else G[::-1], True, 1)
     for s in (1, -1):
-        for i, tol in ((1, .0025), (2, .0018), (3, .0028), (4, .0020)): g(i, s, RM if i < 4 else .028, tol)      # plus fine au pare-brise : la tole du toit est juste au-dessus
+        for i, tol in ((1, .0025), (2, .0018), (3, .0028)): g(i, s, RM, tol)
     return p
 PIECES = (arceau_principal, montants, traverses, toit, portes, arriere, goussets, pieds, mousses)
 def tout(): return [f().finir() for f in PIECES]
