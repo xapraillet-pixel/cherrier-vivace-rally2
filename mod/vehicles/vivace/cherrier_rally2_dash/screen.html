@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<script>
+// Cherrier Rally2 displays. One page for both screens: centre display 0,0 1024x640, driver display 0,640 658x384.
+// Drawn in 1024 units on a smaller canvas. A screen is drawn again only if something it shows has changed:
+// driver display 12 times a second at most, centre display 6. Gear, shift flash, launch and mode do not wait.
+"use strict";
+const canvas = document.getElementById("c"), g = canvas.getContext("2d"), F = '"Roboto Condensed", "Arial Narrow", Arial, sans-serif';
+// same look as the Raceware RW1 wheel display
+const Y = "#ffd21f", W = "#f2f2ee", G = "#a9aeb2", D = "#7c8286", RED = "#ff3b1f", GREEN = "#3ddc4a", BLUE = "#38a4ff", OR = "#ff8a14", LINE = "#3a3e42", OFF = "#24282b";
+g.scale(canvas.width / 1024, canvas.height / 1024);
+const LOGO = new Image(); LOGO.src = "raceware.png";
+const MAX = 7500, SHIFT = 7000, FIRST = 5000;
+let units = {uiUnitLength: "metric", uiUnitTemperature: "c", uiUnitPressure: "bar", uiUnitVolume: "l"}, last = 0, boot = 0, on = false, black = false, keyC = "", keyD = "", keyU = "", tick = 0;
+const TICK = 80; // [ms] a blink counts drawings, not time: none is ever skipped
+
+const num = (v, d) => (typeof v === "number" && isFinite(v)) ? v : (v === true ? 1 : (d || 0));
+const text = (s, x, y, size, color, align, max) => { g.font = "700 " + size + "px " + F; g.fillStyle = color; g.textAlign = align || "left"; g.textBaseline = "alphabetic"; if (max) g.fillText(s, x, y, max); else g.fillText(s, x, y); return g.measureText(s).width; };
+const rect = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const speed = v => units.uiUnitLength === "imperial" ? [v * 2.23694, "mph"] : [v * 3.6, "km/h"];
+const temp = v => units.uiUnitTemperature === "f" ? [v * 1.8 + 32, "°F"] : units.uiUnitTemperature === "k" ? [v + 273.15, "K"] : [v, "°C"];
+const press = psi => { const b = psi * 0.0689476; return units.uiUnitPressure === "psi" ? [psi, "psi", 1] : units.uiUnitPressure === "kPa" ? [b * 100, "kPa", 0] : [b, "bar", 2]; };
+const volume = l => units.uiUnitVolume === "gal" ? [l * 0.264172, "gal"] : [l, "l"];
+function gearName(v) {
+  if (typeof v === "number") return v < 0 ? "R" : v === 0 ? "N" : String(Math.round(v));
+  const s = String(v === undefined || v === null ? "N" : v).toUpperCase();
+  if (s === "-1") return "R"; if (s === "0" || s === "") return "N";
+  const n = s.match(/\d+/); return n && n[0] !== "0" ? n[0] : s.charAt(0);
+}
+
+// one cell of the grid: grey label, big value, small unit
+function cell(x, y, w, h, label, value, unit, color, bar, size) {
+  rect(x + w - 2, y, 2, h, LINE); rect(x, y + h - 2, w, 2, LINE);
+  const k = size || 62; text(label, x + 16, y + 30, 24, G); const l = text(value, x + 16, y + 34 + k * .86, k, color || W);
+  if (unit) text(unit, x + 24 + l, y + 34 + k * .86, k * .45, G);
+  if (bar) { rect(x + 16, y + h - 26, w - 34, 16, OFF); rect(x + 16, y + h - 26, (w - 34) * Math.max(0, Math.min(1, bar[0])), 16, bar[1]); }
+}
+function revBar(d, w, h, size) {
+  const k = Math.max(0, Math.min(1, (d.rpm - 2000) / (MAX - 2000))); rect(0, 0, w, h, "#1c1f22"); rect(0, 0, w * k, h, d.rpm >= SHIFT ? RED : W);
+  for (let i = 3; i <= 7; i++) { const x = (i * 1000 - 2000) / (MAX - 2000) * w; rect(x, 0, 3, h, "#000"); g.lineWidth = 6; g.strokeStyle = "#000"; g.font = "700 " + size + "px " + F; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.strokeText(i, x + 8, h * .8); text(i, x + 8, h * .8, size, W); }
+}
+// alerts, same order as in cherrier_rally2_dash.lua: the first four are serious (red, on both displays), the others stay yellow on the
+// centre display and show for a few seconds on the driver display
+const ALERT = ["", "ENGINE FAILURE", "OIL PRESSURE", "WATER TEMP", "OIL TEMP", "TURBO DAMAGED", "INTAKE DAMAGED", "WATER LEAK", "OIL LEAK", "ENGINE DAMAGED", "PUNCTURE"], HARD = 4;
+function alarmText(d) { return d.alert <= HARD ? ALERT[d.alert] : ""; }
+function noticeText(d) { return d.alert > HARD && d.alertNew ? ALERT[d.alert] || "" : ""; }
+const flash = n => (tick / n | 0) % 2; // n ticks on, n ticks off
+const TITLE = ["", "ROAD", "WARM-UP", "STAGE"];
+function head(d) {
+  revBar(d, 1024, 36, 28); const more = d.alertCount > 1 ? "  +" + (d.alertCount - 1) : "", alarm = d.alert ? ALERT[d.alert] + more : d.lowFuel ? "LOW FUEL" : d.engine ? "CHECK ENGINE" : "", setup = d.page === 2 && d.mode !== 2;
+  if (alarm && !(d.launch && d.alert > HARD)) { const hard = !!alarmText(d); rect(0, 36, 1024, 46, hard ? (flash(4) ? RED : "#7a1406") : Y); text(alarm, 512, 73, 38, hard ? W : "#000", "center"); return; }
+  const l = text(setup ? "SET-UP" : TITLE[d.mode], 18, 71, 34, W), on = setup ? 3 : d.mode - 1;
+  for (let i = 0; i < 4; i++) rect(36 + l + i * 20, 56, 14, 6, i === on ? OR : LINE);
+  let x = 290; const lamp = (s, c, w) => { text(s, x, 69, 26, c || "#2a2e31"); x += w; };
+  lamp("\u25C4", d.left && d.blink ? GREEN : 0, 34); lamp(d.high ? "HIGH" : "LOW", d.high ? BLUE : d.lights ? GREEN : 0, 66); lamp("\u25BA", d.right && d.blink ? GREEN : 0, 0);
+  x = 440; const chip = (s, c, t) => { g.font = "700 28px " + F; const w = g.measureText(s).width + 24; rect(x, 41, w, 36, c); text(s, x + 12, 69, 28, t || "#000"); x += w + 8; };
+  if (d.handbrake) chip("HANDBRAKE", Y); if (d.launch) chip(d.launch === 2 ? "LAUNCH READY" : "LAUNCH", d.launch === 2 ? GREEN : OR); if (d.map === 3) chip("WET", BLUE); if (!d.running) chip("ENGINE OFF", RED, W);
+  if (d.mode === 2 || setup) { text("rpm", 1006, 69, 22, G, "right"); const r = text(String(Math.round(d.rpm / 10) * 10), 964, 71, 38, W, "right"); text(d.gear, 946 - r, 71, 38, Y, "right"); }
+  else { const v = temp(d.air), u = text(v[1], 1006, 69, 22, G, "right"); const q = text(v[0].toFixed(0), 1000 - u, 71, 34, W, "right"); text("OUTSIDE", 990 - u - q, 69, 22, G, "right"); }
+  rect(0, 80, 1024, 2, LINE);
+}
+function foot(d) {
+  const pk = press(d.peak), imp = units.uiUnitLength === "imperial", L = [["BIAS", d.bias ? (d.bias * 100).toFixed(0) : "--", OR, 1], ["ALS", d.alsName, OR, 1], ["MAP", ["--", "ROAD", "STAGE", "WET"][d.map] || "--", GREEN, 1.15], ["LAUNCH", d.launchRPM ? String(Math.round(d.launchRPM)) : "--", BLUE, 1], ["BOOST MAX", pk[0].toFixed(pk[2]), BLUE, 1], ["TRIP " + (imp ? "mi" : "km"), (imp ? d.trip / 1609.34 : d.trip / 1000).toFixed(2), Y, 1.15]];
+  const t = L.reduce((a, q) => a + q[3], 0); let x = 0; rect(0, 526, 1024, 2, LINE);
+  L.forEach((q, i) => { const w = 1024 * q[3] / t; if (i) rect(x, 526, 2, 114, LINE); text(q[0], x + w / 2, 560, 23, q[2], "center"); text(q[1], x + w / 2, 614, 50, W, "center", w - 16); x += w; });
+}
+const state = (v, low, high) => v > high ? RED : v < low ? "#56b4ff" : W, t0 = x => x[0].toFixed(0);
+
+// ---- road and stage: everything the crew needs
+function mainCentre(d) {
+  head(d); const w = temp(d.water), o = temp(d.oil), b = press(d.boost), v = volume(d.fuel), bf = temp(d.brakeF), br = temp(d.brakeR), s = speed(d.speed);
+  cell(0, 82, 340, 148, "BOOST", b[0].toFixed(b[2]), b[1], W, [d.boost / 24, BLUE]); cell(0, 230, 340, 148, "WATER TEMP", t0(w), w[1], state(d.water, 60, 110)); cell(0, 378, 340, 148, "OIL TEMP", t0(o), o[1], state(d.oil, 60, 135));
+  rect(682, 82, 2, 444, LINE); text(d.gear, 511, 262, 236, Y, "center"); text("RPM", 511, 296, 24, G, "center"); text(String(Math.round(d.rpm / 10) * 10), 511, 372, 88, d.rpm >= SHIFT ? RED : W, "center"); rect(340, 390, 342, 2, LINE);
+  g.font = "700 104px " + F; const n = t0(s), l = g.measureText(n).width; text(n, 490 - l / 2, 496, 104, W); text(s[1], 500 + l / 2, 496, 30, G);
+  cell(684, 82, 340, 148, "FUEL", v[0].toFixed(1), v[1].toUpperCase(), d.lowFuel ? RED : W, [d.fuelRatio, d.lowFuel ? RED : BLUE]);
+  cell(684, 230, 170, 148, "BRAKES F", t0(bf), bf[1], W, 0, 56); cell(854, 230, 170, 148, "BRAKES R", t0(br), br[1], W, 0, 56);
+  cell(684, 378, 340, 148, "POWER", String(Math.round(Math.max(0, d.power))), "hp"); foot(d);
+}
+// ---- set-up page: one line for each setting, with the key that changes it
+function setupCentre(d) {
+  head(d); const pk = press(d.peak), imp = units.uiUnitLength === "imperial", R = [["ENGINE MAP", ["--", "ROAD", "STAGE", "WET"][d.map] || "--", "RAIN", d.map === 3 ? BLUE : GREEN], ["FRONT BRAKE BIAS", d.bias ? (d.bias * 100).toFixed(0) + " %" : "--", "BIAS F / R"], ["ANTI-LAG", d.alsName, "ALS", d.als ? GREEN : D], ["LAUNCH RPM", d.launchRPM ? String(Math.round(d.launchRPM)) : "--", "LC"], ["BOOST MAX", pk[0].toFixed(pk[2]) + " " + pk[1], "PEAK: RESET"], ["TRIP", (imp ? d.trip / 1609.34 : d.trip / 1000).toFixed(2) + (imp ? " mi" : " km"), "TRIP: RESET"], ["DISPLAY", d.dim ? "NIGHT" : "DAY", "SUN KEY"]];
+  R.forEach((q, i) => { const y = 88 + i * 58; text(q[0], 18, y + 41, 38, W); text(q[2], 560, y + 40, 26, D, "center"); text(q[1], 1006, y + 41, 38, q[3] || W, "right"); rect(0, y + 57, 1024, 1, OFF); });
+  text("PAGE: BACK TO MAIN", 18, 518, 22, G); foot(d);
+}
+
+// ---- warm-up: the car heats itself at standstill
+const STATE = ["WARM-UP", "START ENGINE", "HANDBRAKE ON", "SELECT NEUTRAL", "WARMING UP", "CAR READY"];
+function heat(x, y, w, h, label, value, target, high, size) {
+  const t = temp(value), k = (value - 20) / (target - 20), c = high && value > high ? RED : value >= target - 5 ? GREEN : value > target * .6 ? OR : BLUE; cell(x, y, w, h, label, t0(t), t[1], c, [k, c], size);
+  text("TARGET " + t0(temp(target)), x + w - 18, y + 30, 22, D, "right");
+}
+function band(d, x, y, w, h) {
+  const wait = d.warm > 0 && d.warm < 4, ready = d.warm === 5, z = h * .62, c = ready ? GREEN : wait ? (flash(6) ? OR : "#8a4a0a") : OFF;
+  rect(x, y, w, h, c); if (d.warm === 4) rect(x, y, w * d.progress, h, OR);
+  if (d.warm === 4) { text(STATE[4], x + 18, y + h * .72, z, W); text(Math.floor(d.progress * 100) + " %", x + w - 18, y + h * .72, z, W, "right"); } else text(STATE[d.warm] || STATE[0], x + w / 2, y + h * .72, z, ready || wait ? "#000" : W, "center");
+}
+function warmCentre(d) {
+  head(d); heat(0, 82, 512, 180, "WATER TEMP", d.water, 80, 110, 84); heat(512, 82, 512, 180, "OIL TEMP", d.oil, 90, 135, 84); heat(0, 262, 512, 180, "BRAKES FRONT", d.brakeF, 300, 0, 84); heat(512, 262, 512, 180, "BRAKES REAR", d.brakeR, 300, 0, 84);
+  band(d, 0, 446, 1024, 76); foot(d);
+}
+function warmDriver(d) {
+  heat(0, 0, 329, 156, "WATER", d.water, 80, 110, 74); heat(329, 0, 329, 156, "OIL", d.oil, 90, 135, 74); heat(0, 156, 329, 156, "BRAKES F", d.brakeF, 300, 0, 74); heat(329, 156, 329, 156, "BRAKES R", d.brakeR, 300, 0, 74); band(d, 0, 316, 658, 68);
+}
+function roadDriver(d) {
+  const s = speed(d.speed), w = temp(d.water), o = temp(d.oil); revBar(d, 658, 34, 26);
+  rect(338, 34, 2, 284, LINE); rect(0, 210, 338, 2, LINE); rect(0, 316, 658, 2, LINE); text("SPEED", 16, 66, 24, G); const l = text(t0(s), 16, 186, 140, W); text(s[1], 26 + l, 186, 34, G);
+  text("WATER", 16, 240, 22, G); text(t0(w) + "\u00B0", 16, 302, 62, state(d.water, 60, 110)); text("OIL", 180, 240, 22, G); text(t0(o) + "\u00B0", 180, 302, 62, state(d.oil, 60, 135)); rect(166, 212, 2, 104, LINE);
+  text(d.gear, 499, 288, 320, Y, "center");
+  const L = [["\u25C4", d.left && d.blink, GREEN], [d.high ? "HIGH" : "LOW", d.lights, d.high ? BLUE : GREEN], ["ALS", d.als, OR], ["HBK", d.handbrake, Y], ["FUEL", d.lowFuel, RED], ["\u25BA", d.right && d.blink, GREEN]], q = 658 / 6;
+  const alarm = alarmText(d); if (alarm) { rect(0, 318, 658, 66, flash(4) ? RED : "#7a1406"); text(alarm, 329, 368, 46, W, "center"); } else if (noticeText(d)) { rect(0, 318, 658, 66, Y); text(noticeText(d), 329, 368, 46, "#000", "center"); } else L.forEach((k, i) => { if (i) rect(i * q, 318, 2, 66, LINE); text(k[0], (i + .5) * q, 363, 34, k[1] ? k[2] : "#2a2e31", "center"); });
+}
+
+// ---- stage, driver display only: gear, revs, shift lights on both sides. Nothing else but a serious alarm
+function stage(d, w, h) {
+  const N = 10, e = h * .022, l = w * .125, step = (h - e) / N, over = d.rpm >= SHIFT, ready = d.launch === 2;
+  const n = d.rpm < FIRST ? 0 : Math.min(N, 1 + Math.floor((d.rpm - FIRST) / (SHIFT - FIRST) * (N - 1)));
+  for (let i = 0; i < N; i++) {
+    const c = i < 4 ? GREEN : i < 7 ? Y : RED, lit = ready || (over ? flash(1) : i < n), y = h - (i + 1) * step;
+    const k = lit ? (over && !ready ? RED : c) : "#1c1f22"; rect(e, y, l, step - e, k); rect(w - e - l, y, l, step - e, k);
+  }
+  const alarm = alarmText(d), low = (s, c, t) => { rect(w * .17, h * .81, w * .66, h * .17, c); text(s, w / 2, h * .94, h * .13, t, "center", w * .62); };
+  text(d.gear, w / 2, h * .745, h * .97, over && flash(1) ? RED : Y, "center");
+  if (alarm) low(alarm, flash(4) ? RED : "#7a1406", W); else if (d.launch === 1 || d.launch === 2) low(ready ? "LAUNCH READY" : "LAUNCH", ready ? GREEN : OR, "#000"); else if (noticeText(d)) low(noticeText(d), Y, "#000"); else text(String(Math.round(d.rpm / 10) * 10), w / 2, h * .965, h * .215, W, "center");
+}
+function area(x, y, w, h, bg, f, d, dimmed) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); g.fillStyle = bg; g.fillRect(0, 0, w, h); f(d, w, h); if (dimmed) { g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, 0, w, h); } g.restore(); }
+
+function splash() {
+  g.fillStyle = "#000"; g.fillRect(0, 0, 1024, 1024);
+  const logo = (x, y, w) => { if (LOGO.complete && LOGO.naturalWidth) { const h = w * LOGO.naturalHeight / LOGO.naturalWidth; g.drawImage(LOGO, x - w / 2, y - h / 2, w, h); } else text("RACEWARE", x, y, w / 7, W, "center"); };
+  logo(512, 300, 720); g.fillStyle = Y; g.fillRect(332, 430, 360 * Math.min(1, (Date.now() - boot) / 1500), 6); logo(329, 832, 480);
+}
+
+window.setup = data => { keyC = keyD = ""; for (const k in data) if (k.indexOf("uiUnit") === 0) units[k] = data[k]; };
+window.updateMode = () => {};
+window.updateData = data => {
+  const now = Date.now(), e = (data && data.electrics) || {}, m = (data && data.customModules) || {}, env = m.environmentData || {}, eng = m.combustionEngineData || {};
+  const lit = num(e.ignitionLevel, 2) > 0;
+  if (!lit) { on = false; if (!black) { black = true; g.fillStyle = "#000"; g.fillRect(0, 0, 1024, 1024); } return; }
+  if (!on) { on = true; black = false; boot = now; keyC = keyD = keyU = ""; }
+  if (now - last < 32) return;
+  if (now - boot < 1600) { last = now; splash(); return; }
+  // what cannot wait: gear, shift lights, launch, mode
+  const urgent = [e.gear, num(e.rpmTacho) >= SHIFT, num(e.cr2_mode), num(e.cr2_launch), num(e.cr2_page), num(e.cr2_dim), num(e.cr2_warm)].join(), now_ = urgent !== keyU;
+  if (!now_ && now - last < TICK - 8) return;
+  last = now; keyU = urgent; tick = now_ ? tick | 1 : tick + 1; // the shift flash always starts lit
+  const psi = num(e.turboBoost);
+  const running = !!num(e.engineRunning), state = e.alsState, name = state === undefined || state === 0 || state === "off" || state === false ? "OFF" : String(state).toUpperCase();
+  const d = {e: e, rpm: Math.max(0, num(e.rpmTacho, num(e.rpm))), speed: Math.abs(num(e.wheelspeed)), gear: gearName(e.gear), boost: psi, water: num(e.watertemp), oil: num(e.oiltemp), fuel: num(e.fuelVolume), lowFuel: !!num(e.lowfuel),
+    alert: Math.min(ALERT.length - 1, Math.max(0, num(e.cr2_alert))), alertCount: num(e.cr2_alertCount), alertNew: !!num(e.cr2_alertNew), engine: !!num(e.checkengine), handbrake: num(e.parkingbrake) > 0.05, high: num(e.highbeam) > 0, dim: num(e.cr2_dim) > 0, fuelRatio: num(e.fuel), lights: num(e.lowhighbeam) + num(e.lowbeam) + num(e.highbeam) > 0, als: name !== "OFF", alsWork: !!num(e.alsActive), alsName: name,
+    throttle: num(e.throttle), brake: num(e.brake), air: num(env.temperatureEnv), time: env.time || "", power: num(eng.currentPower), trip: num(e.cr2_trip, num(e.trip)), peak: num(e.cr2_peak, psi), map: num(e.cr2_map), bias: num(e.cr2_bias), launchRPM: num(e.cr2_launchRPM), page: num(e.cr2_page, 1), running: running, mode: Math.min(3, Math.max(1, Math.round(num(e.cr2_mode, 1)))), launch: num(e.cr2_launch), warm: num(e.cr2_warm), progress: num(e.cr2_progress), brakeF: num(e.cr2_brakeF), brakeR: num(e.cr2_brakeR), left: !!num(e.signal_left_input), right: !!num(e.signal_right_input), blink: flash(5)};
+  // drawn values only, rounded as they are shown
+  const q = (v, k) => Math.round(v * (k || 1)), alarm = alarmText(d), over = d.rpm >= SHIFT, rpm = q(d.rpm, .1), warm = d.mode === 2, dimmed = num(e.cr2_dim);
+  const lamps = [d.gear, d.left && d.blink, d.right && d.blink, d.high, d.lights, d.handbrake, d.lowFuel, d.alert, d.alertCount, d.alertNew, alarm && flash(4), d.als, d.launch, dimmed, d.mode];
+  const heats = [q(d.water), q(d.oil), q(d.brakeF), q(d.brakeR), d.warm, q(d.progress, 200), d.warm > 0 && d.warm < 4 && flash(6)];
+  const kd = lamps.concat(warm ? heats : d.mode === 3 ? [rpm, over && flash(1)] : [rpm, q(d.speed, 3.6), q(d.water), q(d.oil)]).join();
+  const kc = lamps.concat(heats, [rpm, q(d.speed, 3.6), q(d.boost, 7), q(d.fuel, 10), q(d.power), q(d.air), d.engine, d.map, q(d.bias, 100), d.alsName, d.launchRPM, q(d.peak, 7), q(d.trip, .1), d.page, d.running]).join();
+  if (kd !== keyD) { keyD = kd; area(0, 640, 658, 384, "#000", [roadDriver, warmDriver, stage][d.mode - 1], d, dimmed); }
+  if (kc !== keyC && (now_ || tick % 2 === 0)) { keyC = kc; area(0, 0, 1024, 640, "#000", warm ? warmCentre : d.page === 2 ? setupCentre : mainCentre, d, dimmed); }
+};
+</script>
+</body>
+</html>

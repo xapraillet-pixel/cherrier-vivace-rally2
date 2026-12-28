@@ -1,0 +1,27 @@
+{
+  "cherrier_rally2_grille_mesh": {
+    "name": "cherrier_rally2_grille_mesh",
+    "mapTo": "cherrier_rally2_grille_mesh",
+    "class": "Material",
+    "persistentId": "a7e2cb76-6a58-5d8e-b950-a51e2cd65299",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_grille_mesh_b.color.png",
+        "opacityMap": "/vehicles/vivace/cherrier_rally2_grille_mesh_a.data.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_grille_mesh_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_grille_mesh_r.data.png",
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 60,
+    "alphaTest": true,
+    "doubleSided": true,
+    "dynamicCubemap": true,
+    "translucentBlendOp": "None",
+    "version": 1.5
+  }
+}

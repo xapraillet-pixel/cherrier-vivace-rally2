@@ -1,0 +1,28 @@
+{
+  "cherrier_rally2_tire_snow": {
+    "name": "cherrier_rally2_tire_snow",
+    "mapTo": "cherrier_rally2_tire_snow",
+    "class": "Material",
+    "persistentId": "322fc877-8006-541c-9e79-972d577802d1",
+    "Stages": [
+      {
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "pixelSpecular": true,
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_tire_snow_b.color.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_tire_snow_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_tire_snow_r.data.png",
+        "metallicMap": "/vehicles/vivace/cherrier_rally2_tire_snow_m.data.png",
+        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_tire_snow_ao.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  }
+}

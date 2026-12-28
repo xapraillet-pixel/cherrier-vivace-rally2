@@ -1,0 +1,17 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "cherrier_r2_hood_latch_L": {
+      "order": 24.0,
+      "onDown": "controller.getControllerSafe('hoodLatchCouplerL').toggleGroup()",
+      "title": "Left hood latch",
+      "desc": "Opens or closes the left hood latch. The hood opens once both are released"
+    },
+    "cherrier_r2_hood_latch_R": {
+      "order": 25.0,
+      "onDown": "controller.getControllerSafe('hoodLatchCouplerR').toggleGroup()",
+      "title": "Right hood latch",
+      "desc": "Opens or closes the right hood latch. The hood opens once both are released"
+    }
+  }
+}

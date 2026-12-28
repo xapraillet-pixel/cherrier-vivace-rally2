@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier du son · Cherrier Rally2</title>
+<style>
+:root{--fond:#d9dee1;--plaque:#eceff0;--trait:#b4bdc2;--encre:#15191c;--gris:#55616a;--rouge:#c8321e;--rouge2:#a32413;--ecran:#0d1114}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.4 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--plaque);border:1px solid var(--trait);border-radius:4px;padding:8px 12px}
+button:hover{border-color:var(--encre)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rouge);outline-offset:2px}
+button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+button:disabled{opacity:.45;cursor:default}
+header{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid var(--trait);padding:12px 20px}
+.barre{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+h1{font-size:20px;font-weight:600;margin:0 16px 0 0}
+#jouer{background:var(--rouge);border-color:var(--rouge);color:#fff;font-size:17px;padding:9px 26px;min-width:128px}
+#jouer:hover{background:var(--rouge2)}
+#jeu{background:var(--encre);border-color:var(--encre);color:#fff;margin-left:auto}
+.ecran{position:relative;margin-top:10px;background:var(--ecran);height:128px;border-radius:4px;overflow:hidden}
+.ecran canvas{width:100%;height:100%;display:block}
+#tete{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0;display:none}
+.ech{position:absolute;left:8px;color:#c3ccd1;font-size:12px;pointer-events:none;text-shadow:0 0 3px #000,0 0 3px #000}
+#etat{min-height:21px;margin:7px 0 0;color:var(--gris)}
+#etat.bien{color:#1c6a3a}#etat.mal{color:var(--rouge2)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;padding:18px 20px 60px;max-width:1500px;margin:auto}
+#groupes{columns:2 340px;column-gap:18px}
+section{break-inside:avoid;background:var(--plaque);border:1px solid var(--trait);border-radius:6px;padding:12px 14px 8px;margin:0 0 16px}
+section h2,aside h2{font-size:16px;font-weight:600;margin:0}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.aide{color:var(--gris);font-size:13.5px;margin:0 0 8px}
+.figer{font-size:13px;color:var(--gris);white-space:nowrap;cursor:pointer}
+.figer input{accent-color:var(--encre);vertical-align:-1px}
+.r{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:5px 0}
+.r output{font-variant-numeric:tabular-nums;color:var(--gris)}
+.r input[type=range]{grid-column:1/3;width:100%;height:22px;margin:0;accent-color:var(--rouge);cursor:pointer}
+.r .b{grid-column:1/3;display:flex;justify-content:space-between;color:var(--gris);font-size:12px;margin-top:-3px}
+.avis{margin:0 0 6px;font-size:13.5px;color:var(--rouge2)}.muet .r{opacity:.5}.muet .r:hover,.muet .r:focus-within{opacity:1}
+aside>div{margin-bottom:22px}
+.pile{display:grid;gap:6px;margin-top:8px}
+.pile button{text-align:left}
+.pile small{display:block;color:var(--gris);font-size:13px}
+.tuiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}
+.tuiles button{padding:13px 0;font-size:17px}
+.ligne{display:flex;gap:6px}.ligne>*{flex:1;min-width:0}
+input[type=text],select{background:#fff;border:1px solid var(--trait);border-radius:4px;padding:7px 9px}
+.fav{display:flex;gap:6px}.fav button:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{order:-1}#jeu{margin-left:0}header{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <h1>Atelier du son</h1>
+    <button id="jouer">▶ Écouter</button>
+    <button id="boucle" aria-pressed="false">En boucle</button>
+    <button id="moteur" aria-pressed="false" title="Un grondement simple, juste pour voir si ton son passe par-dessus">Avec un fond moteur</button>
+    <label>Freinage de <select id="frein"><option value="0">tout le son</option><option value="1">1 seconde</option><option value="1.5">1,5 seconde</option><option value="2">2 secondes</option><option value="3">3 secondes</option></select></label>
+    <button id="annuler" disabled>Annuler</button>
+    <button id="wav">Télécharger</button>
+    <button id="jeu">Envoyer dans le jeu</button>
+  </div>
+  <div class="ecran"><canvas id="spectre"></canvas><div id="tete"></div><span class="ech" style="top:5px">aigu</span><span class="ech" style="bottom:5px">grave</span></div>
+  <p id="etat" role="status">Bouge un curseur : le son se joue tout seul. Barre d'espace pour réécouter.</p>
+  <p class="aide" id="legende" hidden>Trait blanc : la pression du turbo. Marques bleues en bas : la soupape ouverte.</p>
+</header>
+<main>
+  <div id="groupes"></div>
+  <aside>
+    <div><h2>Partir d'un son</h2><div class="pile" id="departs"></div></div>
+    <div><h2>Chercher à l'oreille</h2>
+      <p class="aide">Six sons proches du tien. Clique pour écouter. Si l'un est mieux, garde-le et recommence.</p>
+      <div class="tuiles" id="tuiles"></div>
+      <div class="ligne"><button id="garder" disabled>Garder celui-ci</button><button id="autres">Six autres</button></div>
+      <div class="r" style="margin-top:6px"><label for="ecart">Différence entre les six</label><output id="ecartv"></output><input type="range" id="ecart" min="5" max="60" value="20"></div>
+    </div>
+    <div><h2>Charger un vrai son</h2>
+      <p class="aide">Un fichier audio ou une vidéo de ton PC. Tu choisis le passage dans « Vrai son », et tous les réglages agissent dessus.</p>
+      <input type="file" id="fichier" accept="audio/*,video/*,.wav,.mp3,.ogg,.m4a,.mp4,.webm" style="width:100%">
+    </div>
+    <div><h2>Mes sons gardés</h2>
+      <div class="ligne" style="margin-top:8px"><input type="text" id="nom" placeholder="Nom du son" aria-label="Nom du son"><button id="sauver" style="flex:0 0 auto">Garder</button></div>
+      <div class="pile" id="favoris"></div>
+    </div>
+  </aside>
+</main>
+<script>
+"use strict";
+const SR = 44100;
+// cle, nom, mini, maxi, pas, unite, bout gauche, bout droit
+const GROUPES = [
+ ["Hauteur et durée", "Le plus important. Ces réglages agissent sur tout le son : sifflement, couinements et plainte.", [
+  ["haut","Hauteur",300,6000,10,"Hz","grave","aigu"],["gliss","La note descend",0,70,1,"%","reste fixe","tombe beaucoup"],
+  ["duree","Durée du son",.5,6,.1,"s","court","long"],["attaque","Démarrage",1,400,1,"ms","sec","doux"],["montee","Petite montée au départ",0,50,1,"%","aucune","forte"]]],
+ ["Couinement du turbo", "Mesuré sur une vraie Skoda RS Rally2 : quelques cris très courts en rafale, chacun plus bas que le précédent.", [
+  ["cou","Volume du couinement",0,100,1,"%","rien","fort"],["couh0","Hauteur du premier",800,6000,10,"Hz","grave","aigu"],["couh1","Hauteur du dernier",800,6000,10,"Hz","grave","aigu"],
+  ["coul","Longueur de chaque cri",10,250,1,"ms","bref","long"],["couv0","Vitesse au départ",2,30,.5,"/s","espacés","serrés"],["couv1","Vitesse à la fin",1,30,.5,"/s","espacés","serrés"],
+  ["coud","Pendant combien de temps",.1,6,.1,"s","une rafale","tout le freinage"],["coug","Chaque cri glisse",-30,30,1,"%","vers le bas","vers le haut"],["coui","Irrégularité",0,60,1,"%","machine","naturel"],["coub","Grésillement",0,40,1,"%","propre","ça grésille"],["cous","Un cri par battement du stututu",0,1,1,"","non","oui"],
+  ["courn","Rafale au lâcher, puis cris isolés",0,8,1," cris","pas de rafale","longue rafale"],["counat","Naturel",0,100,1,"%","flûte","air qui siffle"],["coutr","Traîne entre les cris",0,100,1,"%","coupé net","ils se rejoignent"],
+  ["gate","Un cri = une ouverture de la soupape",0,1,1,"","non","oui"],["gated","Pression perdue à chaque ouverture",4,30,1,"%","un peu","beaucoup"]]],
+ ["Plainte de fin", "Mesurée sur la Polo R5, juste après les battements : la note qui descend et racle, celle qu'on prend pour les freins.", [
+  ["pla","Volume de la plainte",0,100,1,"%","rien","fort"],["plat","Elle commence à",0,3,.05,"s","tout de suite","tard"],["plad","Elle dure",.1,4,.05,"s","courte","longue"],
+  ["plah0","Hauteur au début",400,4000,10,"Hz","grave","aigu"],["plah1","Hauteur à la fin",300,4000,10,"Hz","grave","aigu"],["plar","Raclement",0,100,1,"%","lisse","ça racle"],["plam","Deuxième note au-dessus",0,100,1,"%","aucune","forte"]]],
+ ["La pression qui tombe", "Comment le son se vide.", [
+  ["chute","Baisse du volume",0,40,1,"dB","reste fort","s'éteint"],["forme","Quand ça baisse",.3,3,.05,"","tout de suite","à la fin"],["perte","Les aigus partent",0,4,.05,"","restent","s'étouffent"]]],
+ ["Sifflement", "La note claire, comme une bouilloire.", [
+  ["note","Volume du sifflement",0,100,1,"%","rien","fort"],["harm","Richesse",0,100,1,"%","pur","nasillard"],["voisine","Deuxième note à côté",0,100,1,"%","rien","fort"],
+  ["ecartn","Écart entre les deux notes",.5,30,.1,"%","elles frottent","accord"],["grain","Tremblement rapide",0,200,1,"","lisse","râpeux"],["ondul","Ondulation lente",0,6,.1,"%","droite","comme une voix"]]],
+ ["Stututu", "Les battements du turbo.", [
+  ["stut","Force du stututu",0,100,1,"%","rien","très marqué"],["stut0","Vitesse au départ",3,60,1,"/s","lent","rapide"],["stut1","Vitesse à la fin",2,60,1,"/s","lent","rapide"],
+  ["sec","Battements secs",0,10,.1,"","ronds","claquants"],["stuti","Irrégularité",0,50,1,"%","machine","naturel"]]],
+ ["Souffle d'air", "Le pschhh de la décompression.", [
+  ["air","Volume du souffle",0,100,1,"%","rien","fort"],["airhz","Hauteur du souffle",200,10000,50,"Hz","sourd","clair"],["airl","Largeur",.1,5,.1,"","sifflé","large"]]],
+ ["Crissement", "Le métal et le frottement, côté freins.", [
+  ["metal","Notes métalliques",0,100,1,"%","rien","fort"],["metale","Écartement du métal",.3,1.6,.05,"","serré","large"],["frot","Force du frottement",0,100,1,"%","rien","fort"],
+  ["frot0","Frottement au départ",20,400,5,"/s","gros grain","fin"],["frot1","Frottement à la fin",20,400,5,"/s","gros grain","fin"],["froti","Irrégularité",0,70,1,"%","machine","naturel"]]],
+ ["Couleur finale", "Agit sur tout le son.", [
+  ["clair","Clarté",500,18000,100,"Hz","étouffé","clair"],["reso","Effet de tuyau",0,100,1,"%","rien","fort"],["resohz","Hauteur du tuyau",200,6000,20,"Hz","grave","aigu"],
+  ["grave","Graves",-24,12,1,"dB","moins","plus"],["aigu","Aigus",-24,12,1,"dB","moins","plus"],["sat","Saturation",0,100,1,"%","propre","crade"],["echo","Écho dehors",0,100,1,"%","sec","loin"],["vol","Volume final",-18,6,1,"dB","bas","fort"]]],
+ ["Vrai son", "Seulement si tu as chargé un fichier.", [
+  ["vrai","Volume du vrai son",0,100,1,"%","rien","fort"],["vdeb","Début du passage",0,60,.05,"s","",""],["vvit","Vitesse et hauteur",.4,2.5,.01,"×","plus grave","plus aigu"]]]
+];
+const D = {haut:2135,gliss:30,duree:3,attaque:15,montee:12,chute:14,forme:1.3,perte:.8,note:80,harm:10,voisine:35,ecartn:4.5,grain:14,ondul:.4,
+ stut:30,stut0:30,stut1:10,sec:1.5,stuti:8,air:18,airhz:4000,airl:1.5,metal:0,metale:1,frot:0,frot0:150,frot1:80,froti:28,clair:16000,reso:0,resohz:1500,
+ grave:0,aigu:0,sat:10,echo:8,vol:0,vrai:0,vdeb:0,vvit:1,graine:1,cou:0,couh0:3650,couh1:2900,coul:38,couv0:11,couv1:6,coud:.7,coug:-5,coui:22,coub:10,cous:0,courn:0,counat:65,coutr:60,gate:0,gated:14,pla:0,plat:.6,plad:1.2,plah0:1290,plah1:840,plar:55,plam:0};
+const SOUPAPE={cou:100,gate:1,gated:14,courn:4,couh0:3480,couh1:2970,coul:38,couv0:11.5,couv1:3,coug:-5,coui:11,coub:0,coutr:0,note:0,voisine:0,metal:0,pla:0,montee:0,attaque:1,air:0,airhz:3000,airl:2.8,stut:0,duree:2.4,chute:20,forme:1.1,perte:0,echo:0,sat:8};
+const DEPARTS = [
+ ["La soupape du turbo","Elle s'ouvre : un cri, et la pression tombe. Elle se ferme : silence. Les cris s\'espacent et s\'éteignent avec la pression",SOUPAPE],
+ ["Comme le mod Skoda","Une rafale au lâcher, puis des cris isolés qui s'espacent avec la pression",{cou:100,gate:0,coutr:60,courn:4,couh0:3480,couh1:2970,coul:38,couv0:11.5,couv1:8.5,coug:-5,coui:16,coub:0,note:0,voisine:0,montee:0,attaque:1,air:0,airhz:3000,airl:2.8,stut:0,duree:2.6,chute:14,forme:1.1,perte:0,echo:0,sat:8}],
+ ["Ton début, tout le freinage","Seulement les petits couinements, qui descendent et ralentissent",{cou:100,couh0:3350,couh1:2150,coul:38,couv0:11,couv1:7,coud:2.1,coug:-5,coui:7,coub:1,note:0,voisine:0,montee:0,attaque:2,air:5,airhz:2300,airl:2.8,stut:0,duree:2.3,chute:13,forme:1.1,perte:.3,echo:9,sat:4}],
+ ["Le vrai turbo, version courte","Battements, couinements puis plainte : calé pour un freinage du jeu",{note:0,voisine:0,montee:0,attaque:2,stut:28,sec:.6,stuti:14,airhz:2300,airl:2.8,air:30,cou:70,cous:1,coui:20,coul:34,coug:-4,pla:62,chute:6,forme:1.4,perte:.45,echo:9,sat:14,duree:2.1,stut0:14,stut1:9,couh0:3000,couh1:2550,coud:.5,plat:.55,plad:1.3}],
+ ["Le vrai turbo, une seule note","Les couinements rejoignent la plainte : un seul sifflement qui tombe",{note:0,voisine:0,montee:0,attaque:2,stut:28,sec:.6,stuti:14,airhz:2300,airl:2.8,air:30,cou:70,cous:1,coui:20,coul:34,coug:-4,pla:62,chute:6,forme:1.4,perte:.45,echo:9,sat:14,duree:2.1,stut0:14,stut1:9,couh0:2000,couh1:1340,coud:.5,plat:.55,plad:1.3}],
+ ["Le vrai turbo, comme la Polo","Les mêmes durées que sur la vidéo",{note:0,voisine:0,montee:0,attaque:2,stut:28,sec:.6,stuti:14,airhz:2300,airl:2.8,air:30,cou:70,cous:1,coui:20,coul:34,coug:-4,pla:62,chute:6,forme:1.4,perte:.45,echo:9,sat:14,duree:2.9,stut0:12.5,stut1:11,couh0:3200,couh1:2560,coud:1.12,plat:1.2,plad:1.4}],
+ ["Le vrai turbo, plus strident","Couinements de Skoda et plainte plus haute",{note:0,voisine:0,montee:0,attaque:2,stut:28,sec:.6,stuti:14,airhz:2300,airl:2.8,air:30,cous:1,coui:20,coul:34,coug:-4,pla:62,chute:6,forme:1.4,perte:.45,echo:9,sat:14,duree:2.1,stut0:14,stut1:9,couh0:3650,couh1:2950,coud:.5,plat:.55,plad:1.3,plah0:2135,plah1:1465,cou:85}],
+ ["Couinement de Skoda","Mesuré sur la Fabia RS au Monte-Carlo 2024",{cou:100,note:0,voisine:0,air:20,airhz:2600,airl:2.2,stut:45,stut0:26,stut1:10,sec:2,duree:1.6,chute:9,perte:.5,echo:7,attaque:3}],
+ ["Couinement tout le freinage","Le même, qui dure et ralentit",{cou:100,coud:2.6,couv1:4,couh1:2500,note:0,voisine:0,air:20,airhz:2600,airl:2.2,stut:45,stut0:26,stut1:10,sec:2,chute:9,perte:.5,echo:7,attaque:3}],
+ ["Bouilloire","La hauteur que tu avais choisie",{}],
+ ["Bouilloire et stututu","La même, avec les battements bien marqués",{stut:80,sec:2.5}],
+ ["Décharge de turbo","De l'air qui bat et ralentit, sans note",{note:0,voisine:0,air:100,airhz:2200,airl:2.2,stut:92,stut0:32,stut1:11,sec:5,stuti:16,perte:1.6,chute:12,reso:35,resohz:900,attaque:2,montee:0,echo:14}],
+ ["Souffle de la Toyota","Le long souffle large de la vidéo",{note:0,voisine:0,air:100,airhz:2000,airl:2.6,stut:0,perte:.8,chute:10,attaque:40,montee:0}],
+ ["Soupape qui chante","De l'air pincé, entre souffle et sifflet",{note:22,voisine:0,air:100,airhz:2400,airl:.25,stut:55,stut0:26,stut1:9,sec:2,grain:45,gliss:38,perte:1.2,reso:40,resohz:2100}],
+ ["Crissement de frein","Métal et frottement, note presque fixe",{gliss:5,note:55,voisine:50,ecartn:6.3,grain:40,ondul:0,metal:55,frot:55,stut:0,montee:0,attaque:4,perte:1.4}],
+ ["Grincement sec","Un frottement plus gros, très râpeux",{haut:1700,gliss:4,note:40,voisine:30,ecartn:7,grain:90,ondul:0,metal:75,frot:88,frot0:95,frot1:45,froti:42,stut:0,air:28,montee:0,attaque:4,perte:1.4,sat:30}]
+];
+const TOUS = GROUPES.flatMap((g,i)=>g[2].map(c=>({k:c[0],nom:c[1],min:c[2],max:c[3],pas:c[4],u:c[5],g:c[6],d:c[7],gr:i})));
+
+/* ---------- fabrication du son, calculee ici : ce que tu entends est exactement ce qui part dans le jeu ---------- */
+function hasardDe(s){return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function normal(r){return Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(6.283185*r())}
+function lisse(fc,r){let a=normal(r),b=normal(r),p=0;const d=fc/SR;return ()=>{p+=d;if(p>=1){p-=1;a=b;b=normal(r)}return(a+(b-a)*(.5-.5*Math.cos(Math.PI*p)))*1.22}}
+class Filtre{constructor(){this.a=0;this.b=0}
+ regle(f,q){f=Math.min(Math.max(f,20),SR*.45);const g=Math.tan(Math.PI*f/SR);this.k=1/q;this.a1=1/(1+g*(g+this.k));this.a2=g*this.a1;this.a3=g*this.a2}
+ passe(x){const v3=x-this.b,v1=this.a1*this.a+this.a2*v3,v2=this.b+this.a2*this.a+this.a3*v3;this.a=2*v1-this.a;this.b=2*v2-this.b;this.bas=v2;this.bande=this.k*v1;this.haut=x-this.k*v1-v2}}
+let suitOk=false,vraiSon=null;
+/* cris du turbo, d'apres les mesures : une resonance vers 3 kHz, frappee par des coups d'air. evs : [{t,f,g}] */
+function rafale(p,r,v=0){const w=p.coui/100,n=Math.max(1,p.courn-(v&1)),E=[];let t=.004;for(let k=0;k<n;k++){const q=n>1?k/(n-1):0;E.push({t,f:(p.couh0+(p.couh1-p.couh0)*Math.pow(q,.6))*(1+.05*w*normal(r)),g:(k===n-1&&n>2?.7:1)*(1-.9*w*r())});t+=Math.max(1+w*.6*normal(r),.6)/p.couv0}return {E,fin:t}}
+/* la soupape : chaque ouverture fait un cri et retire une part de la pression (q : 1 au lacher, 0 au plus bas). L'ecart, la force et la hauteur suivent la pression ; « Irregularite » les fait varier un peu, comme un vrai turbo, sans jamais decaler le cri et la pression. En dessous de « fin », il n'y a plus assez de pression : la soupape se tait */
+function soupape(p,duree=p.duree,perte=p.gated/100,fin=.15,graine=p.graine){const r=hasardDe(graine*7331+29),w=p.coui/100,v=()=>Math.max(-1.6,Math.min(1.6,normal(r))),E=[];let t=.004,q=1;while(t<duree-.06&&q>fin){const f=(p.couh1+(p.couh0-p.couh1)*q)*(1+.12*w*v()),g=10**((-p.chute*(1-q)+(E.length?10*w*v():0))/20);q*=1-perte*(1+1.6*w*v());E.push({t,f,g,q});t+=(1+w*v())/(p.couv1+(p.couv0-p.couv1)*q)}return E}
+const seul=(p,r)=>({f:p.couh1*(1+.10*p.coui/100*normal(r)),g:1});
+const ecartCris=(p,perdu,r)=>(1+1.6*perdu)*(.6+.9*r())/p.couv1; // meme loi que dans le calculateur de la voiture
+function cris(p,E,n,r){const y=new Float32Array(n),fi=new Filtre,NA=p.counat/100,TR=p.coutr/100*.32,L=p.coul/1000,j=lisse(150,r),am=lisse(90,r),Q=15;let ph=r()*6,k=-1,lit=0,c=null,ga=1,fz=3000;const dl=Math.exp(-1/(SR*.15));
+ for(let i=0;i<n;i++){const t=i/SR;let neuf=false;while(k+1<E.length&&t>=E[k+1].t){k++;c=E[k];lit=Math.max(lit,c.g);neuf=true}if(!c)continue;const u=t-c.t;
+  if(neuf||(i&15)===0){fz=c.f*(1-p.coug/100*Math.exp(-u/.022));fi.regle(fz,Q);ga=1/Math.sqrt(Math.PI*fz/(Q*SR))}
+  const b=normal(r);fi.passe(b);const a=fi.bande*ga;ph+=6.283185*(fz+(12+45*NA)*j())/SR;lit*=dl;
+  const e=c.g*Math.min(u/.004,1)*Math.exp(-Math.max(u-L*.35,0)/(L*.3));
+  y[i]=e*((1-.45*NA)*(1.41*Math.sin(ph)+.19*Math.sin(2*ph))+.75*NA*a+(.018*NA+p.coub/100)*b)*(1+.3*NA*am())+TR*lit*Math.min(u/.006,1)*a}
+ // la soupape est reguliere : chaque cri a exactement la force que donne la pression, le grain de l'air ne la change plus
+ if(p.gate>0)E.forEach((e,q)=>{const a=Math.round(e.t*SR),b=Math.min(n,q+1<E.length?Math.round(E[q+1].t*SR):n);let s=0;for(let i=a;i<b;i++)s+=y[i]*y[i];const g=e.g*Math.sqrt(L*.35*SR)/Math.sqrt(s+1e-9);for(let i=a;i<b;i++)y[i]*=g});
+ return y} // {x:Float32Array, sr, nom, t}
+function rendre(p){
+ const n=Math.ceil((p.duree+.02+(p.echo>0?.45:0))*SR), y=new Float32Array(n), nd=Math.floor(p.duree*SR), r=hasardDe(p.graine*7919+13), dt=1/SR, P2=2*Math.PI;
+ const l1=lisse(5,r),l2=lisse(170,r),l3=lisse(120,r),l4=lisse(170,r),l5=lisse(110,r);
+ const M=[1.47,2.21,2.87,3.74].map((q,i)=>({q:1+(q-1)*p.metale,g:[.62,.7,.45,.3][i],ph:r()*6,l:lisse(60,r),j:lisse(150,r)}));
+ const fa=new Filtre,fc=new Filtre,fr=new Filtre,fg=new Filtre,fh=new Filtre; fr.regle(p.resohz,5); fg.regle(320,.6); fh.regle(3800,.6);
+ const qa=1/(2*Math.sinh(.34657*p.airl)), G=p.note/100,H=p.harm/100,V=p.voisine/100,A=p.air/100*1.1,ME=p.metal/100,FR=p.frot/100,ST=p.stut/100,RE=p.reso/100*2.2,VR=p.vrai/100*1.6;
+ const kg=10**(p.grave/20)-1,kh=10**(p.aigu/20)-1,drive=1+(p.sat/100)**1.5*14;
+ // couinements : tirage a part, pour ne rien changer aux autres sons
+ const rc=hasardDe(p.graine*104729+7),cj=lisse(90,rc),CO=p.cou/100*1.5;let cphi=0,cdeb=0,cfin=p.coul/1000,csuiv=0,cf=p.couh0,cg=1;const cryth=t=>{const q=Math.min(t/p.coud,1);return p.couv0+(p.couv1-p.couv0)*q};
+ const rp=hasardDe(p.graine*50021+3),pj=lisse(34,rp),pa1=lisse(26,rp),pn=lisse(300,rp),PL=p.pla/100*1.15,PM=p.plam/100;let pphi=0,bat=true;
+ let ZC=null;if(CO>0&&(p.courn>0||p.gate>0||p.evs)){let E=p.evs||(p.gate>0?soupape(p):null);if(!E){const o=rafale(p,rc);E=o.E;let t=o.fin;while(t<p.duree-.05){const q=t/p.duree,c=seul(p,rc);E.push({t,f:c.f*(1-.1*q),g:.55+.45*rc()});t+=ecartCris(p,q,rc)}}ZC=cris(p,E,nd,rc)}
+ const BN=p.boucle|0,BI=[];if(BN){const w=p.coui/100,v=p.cous?p.stut0:p.couv0;let s=0;for(let k=0;k<BN;k++){const o={d:Math.max(1+w*normal(rc),.45),l:p.coul/1000*Math.max(1+w*normal(rc),.4),f:p.couh0*(1+.05*w*normal(rc)),g:1-.5*w*rc()};s+=o.d;BI.push(o)}for(const o of BI)o.d*=BN/v/s}let bj=0;
+ let ph=0,ph2=1,uf=0,af=1,vf=1,us=0,as=1,vs=1,f=p.haut,niv=1,pa=1,ga=1,tp=0,sf=p.frot0,ss=p.stut0,mg=[0,0,0,0];
+ for(let i=0;i<nd;i++){
+  const t=i*dt;
+  if((i&31)===0){tp=t/p.duree;niv=p.gate>0?1:10**(-p.chute*tp**p.forme/20);pa=2**(-p.perte*tp);f=p.haut*(1-p.gliss/100*tp)*(1-p.montee/100*Math.exp(-t/.05));
+   const ha=p.airhz*pa;fa.regle(ha,qa);ga=1/Math.sqrt(Math.PI*Math.min(ha,SR*.45)/(qa*SR));fc.regle(p.clair*pa,.7);sf=p.frot0+(p.frot1-p.frot0)*tp;ss=p.stut0+(p.stut1-p.stut0)*tp;
+   for(let m=0;m<4;m++)mg[m]=f*M[m].q<17000?M[m].g*pa**(1.5*Math.log2(Math.max(M[m].q,1))):0}
+  const sc=f/2000,fi=f*(1+p.ondul/100*l1())+p.grain*sc*l2(); ph+=P2*fi*dt;
+  let x=0;
+  if(G>0){let s=1.41*Math.sin(ph);if(H>0)s+=1.41*H*pa*((f<9000?.7*Math.sin(2*ph+1):0)+(f<6000?.55*Math.sin(3*ph+2):0)+(f<4500?.4*Math.sin(4*ph):0));x+=G*s*(1+.0035*p.grain*l3())}
+  if(V>0){ph2+=P2*(f*(1-p.ecartn/100)+p.grain*sc*l4())*dt;x+=V*1.41*Math.sin(ph2)*(1+.0035*p.grain*l5())}
+  if(ME>0)for(let m=0;m<4;m++){const o=M[m];if(mg[m]){o.ph+=P2*(f*o.q+(12+p.grain*.6)*Math.sqrt(o.q)*o.j())*dt;x+=ME*mg[m]*1.41*Math.sin(o.ph)*(.75+.5*o.l())}}
+  if(A>0){fa.passe(normal(r));x+=A*ga*fa.bande}
+  if(VR>0&&vraiSon){const q=(p.vdeb+t*p.vvit)*vraiSon.sr,j=Math.floor(q);if(j+1<vraiSon.x.length)x+=VR*(vraiSon.x[j]+(vraiSon.x[j+1]-vraiSon.x[j])*(q-j))}
+  if(FR>0){uf+=sf*vf*dt;if(uf>=1){uf-=1;af=.7+.6*r();vf=Math.max(1+p.froti/100*normal(r),.35)}x*=1-FR+FR*af*Math.min(uf/(sf*.0006),1)*Math.exp(-uf*2)*2.31}
+  if(ST>0){us+=ss*vs*dt;if(us>=1){us-=1;bat=true;as=1-p.stuti/100*.6*r();vs=Math.max(1+p.stuti/100*normal(r),.4)}
+   const rond=.5+.5*Math.cos(P2*us),coup=Math.min(us/(ss*.0025),1)*Math.exp(-us*p.sec),m=Math.min(p.sec/2,1);x*=1-ST+ST*as*(rond*(1-m)+coup*m)}
+  if(ZC)x+=CO*ZC[i];else if(CO>0){if(BN){if(t>=csuiv-1e-9){const o=BI[bj++%BN];cdeb=t;cfin=o.l;cf=o.f;cg=o.g;csuiv+=o.d}}else if((p.cous&&ST>0?bat:t>=csuiv)&&t<p.coud){bat=false;const q=Math.min(t/p.coud,1),w=p.coui/100;cdeb=t;cfin=p.coul/1000*Math.max(1+w*normal(rc),.4);cf=(p.couh0+(p.couh1-p.couh0)*Math.pow(q,.7))*(1+.05*w*normal(rc));cg=1-.5*w*rc();csuiv=t+Math.max(1/cryth(t)*Math.max(1+w*normal(rc),.45),cfin*1.05)}
+   const u=(t-cdeb)/cfin;if(u<1){const fz=cf*(1+p.coug/100*(u-.3))+18*cj();cphi+=P2*fz*dt;const e=Math.min(u*cfin/.004,1)*Math.pow(Math.cos(Math.PI/2*u),.7);x+=CO*cg*e*(1.41*Math.sin(cphi)+(fz<10000?.13*Math.sin(2*cphi):0)+p.coub/100*normal(rc))}}
+  if(PL>0&&t>=p.plat){const d=t-p.plat,u=d/p.plad;x*=.3+.7*Math.exp(-d/.22);if(u<1){const ra=p.plar/100*Math.min(Math.max((u-.18)/.2,0),1),fz=(p.plah0+(p.plah1-p.plah0)*Math.pow(u,.8))*(1+.05*Math.exp(-d/.03))*(1+.075*ra*pj())+70*ra*pn();pphi+=P2*fz*dt;
+   const e=Math.min(d/.018,1)*Math.pow(Math.cos(Math.PI/2*u),.6)*Math.max(1+.75*ra*pa1(),.08);x+=PL*e*(1.41*Math.sin(pphi)+PM*pa*(1.0*Math.sin(2*pphi+1)+.45*Math.sin(3*pphi+2))+.14*ra*normal(rp))}}
+  if(RE>0){fr.passe(x);x+=RE*fr.bande} if(kg){fg.passe(x);x+=kg*fg.bas} if(kh){fh.passe(x);x+=kh*fh.haut}
+  fc.passe(x);x=fc.bas;
+  y[i]=x*niv*Math.min(t/(p.attaque/1000),1);
+ }
+ // meme force pour tous les reglages, puis saturation ; la chute reste audible car le gain est unique
+ const w=Math.floor(.15*SR);let s=0,mx=1e-9;for(let i=0;i<nd;i++){s+=y[i]*y[i];if(i>=w)s-=y[i-w]*y[i-w];if(i>=w-1&&s>mx)mx=s}const g=p.force||.3/Math.sqrt(mx/w);rendre.force=g;
+ const fin=Math.floor(Math.min(.15*p.duree,.35)*SR),sg=1/Math.tanh(Math.min(drive*.55,3))*.55;
+ for(let i=0;i<nd;i++){let v=Math.tanh(y[i]*g*drive)*sg;const q=nd-i;if(q<fin)v*=.5-.5*Math.cos(Math.PI*q/fin);y[i]=v}
+ if(p.echo>0){const e=p.echo/100,z=new Float32Array(n);for(const [d,k] of [[1557,.72],[1913,.70],[2371,.67],[2903,.64]]){const b=new Float32Array(d);let j=0,m=0;for(let i=0;i<n;i++){const o=b[j];m+=.45*(o-m);b[j]=y[i]+m*k;j=(j+1)%d;z[i]+=o*.25}}
+  let b=new Float32Array(431),j=0;for(let i=0;i<n;i++){const o=b[j],v=z[i]+o*.6;b[j]=v;j=(j+1)%431;y[i]=y[i]*(1-.35*e)+e*.9*(o-.6*v)}for(let i=0;i<2000&&i<n;i++)y[n-1-i]*=i/2000}
+ const vol=10**(p.vol/20)*.8;for(let i=0;i<n;i++){const v=y[i]*vol;y[i]=Math.abs(v)>.7?Math.sign(v)*(.7+.28*Math.tanh((Math.abs(v)-.7)/.28)):v}
+ return y;
+}
+// Pour le jeu : le freinage entier en un seul son, pour chaque niveau d'anti-lag (fort, faible, coupe). Le calculateur de la voiture recoit l'instant de chaque ouverture et y fait tomber la pression
+const pilotable=p=>p.cou>0&&p.gate>0&&p.pla===0&&p.note===0&&p.voisine===0&&p.metal===0&&p.vrai===0;
+function banque(p){const b={...p,perte:0,montee:0};rendre({...b,duree:1});const force=rendre.force;
+ return {fall:p.chute,niveaux:[[4,1,5,.15],[3,1.7,3,.1],[.7,4.5,3,.04]].map(([d,k,n,fin],j)=>({open:p.coul/1000,prises:Array.from({length:n},(_,v)=>{const graine=p.graine+v+10*j,E=soupape(p,d,Math.min(p.gated/100*k,.6),fin,graine),duree=E[E.length-1].t+.3,x=rendre({...b,force,evs:E,duree,graine}),y=new Float32Array(x.length+SR*.4);y.set(x);return {son:y,length:duree,beats:E.map(e=>[e.t,e.q])}})}))}}
+function enWav(x){const b=new ArrayBuffer(44+x.length*2),v=new DataView(b),s=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};s(0,"RIFF");v.setUint32(4,36+x.length*2,true);s(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,"data");v.setUint32(40,x.length*2,true);for(let i=0;i<x.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true);return b}
+
+/* ---------- page ---------- */
+const $=id=>document.getElementById(id);
+let P={...D},passe=[],son=null,ctx=null,src=null,bruit=null,t0=0,figes=new Set,six=[],choisi=-1,favoris=[],pont=false,minuteur=0;
+const dit=(t,c="")=>{$("etat").textContent=t;$("etat").className=c};
+const fmt=(c,v)=>{const d=c.pas<.1?2:c.pas<1?1:0;return v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false})+(c.u?" "+c.u:"")};
+GROUPES.forEach((g,i)=>{const s=document.createElement("section");s.innerHTML=`<div class="tete"><h2>${g[0]}</h2><label class="figer" title="Les six sons proches ne toucheront pas à ce bloc"><input type="checkbox" data-g="${i}"> ne plus y toucher</label></div><p class="aide">${g[1]}</p><p class="avis" hidden>Ce bloc ne s'entend pas pour l'instant : commence par ${g[0]==="Stututu"?"monter sa force et le souffle d'air":g[0]==="Vrai son"?"charger un fichier":"monter son volume"}.</p>`;
+ for(const c of TOUS.filter(c=>c.gr===i)){const d=document.createElement("div");d.className="r";d.innerHTML=`<label for="c_${c.k}">${c.nom}</label><output id="o_${c.k}"></output><input type="range" id="c_${c.k}" min="${c.min}" max="${c.max}" step="${c.pas}">${c.g?`<div class="b"><span>${c.g}</span><span>${c.d}</span></div>`:""}`;s.append(d);
+  const e=d.querySelector("input[type=range]");e.addEventListener("input",()=>{if(!e.dataset.tient){retenir();e.dataset.tient=1;prise={...P}}P[c.k]=+e.value;entraine(c.k);montre();choisi=-1;marque();clearTimeout(minuteur);minuteur=setTimeout(()=>{refaire();jouer()},110)});
+  e.addEventListener("change",()=>{delete e.dataset.tient})}
+ $("groupes").append(s)});
+document.querySelectorAll(".figer input").forEach(e=>e.onchange=()=>e.checked?figes.add(+e.dataset.g):figes.delete(+e.dataset.g));
+/* les trois grands curseurs entrainent les couinements et la plainte ; et un bloc dont le volume est a zero le dit */
+let prise={...P};const cale=(k,v)=>{const c=TOUS.find(c=>c.k===k);P[k]=+(Math.round(Math.min(c.max,Math.max(c.min,v))/c.pas)*c.pas).toFixed(3)};
+function entraine(k){if(k==="haut")for(const q of ["couh0","couh1","plah0","plah1"])cale(q,prise[q]*P.haut/prise.haut);
+ if(k==="gliss"){cale("couh1",P.couh0*(1-P.gliss/100));cale("plah1",P.plah0*(1-P.gliss/100))}
+ if(k==="duree")for(const q of ["coud","plat","plad"])cale(q,prise[q]*P.duree/prise.duree)}
+const MUETS={"Couinement du turbo":[["cou"],()=>P.cou===0],"Plainte de fin":[["pla"],()=>P.pla===0],"Sifflement":[["note","voisine"],()=>P.note===0&&P.voisine===0&&P.metal===0],"Stututu":[[],()=>P.note+P.voisine+P.air+P.metal+P.vrai===0||P.stut===0&&!P.cous],"Souffle d'air":[["air"],()=>P.air===0],"Vrai son":[["vrai"],()=>P.vrai===0||!vraiSon]};
+function montre(){if(P.note===0&&P.voisine===0&&P.metal===0){const h=P.cou>0?["couh0","couh1"]:P.pla>0?["plah0","plah1"]:0;if(h){const g=P.gliss;cale("haut",P[h[0]]);if(document.activeElement!==$("c_gliss"))cale("gliss",100*(1-P[h[1]]/P[h[0]]));else P.gliss=g}}
+ for(const c of TOUS){const e=$("c_"+c.k);if(document.activeElement!==e||+e.value!==P[c.k])e.value=P[c.k];$("o_"+c.k).textContent=fmt(c,P[c.k])}
+ document.querySelectorAll("#groupes section").forEach((x,i)=>{const m=MUETS[GROUPES[i][0]],z=!!m&&m[1]();x.classList.toggle("muet",z);x.querySelector(".avis").hidden=!z})}
+function affiche(){montre();try{localStorage.setItem("atelier",JSON.stringify(P))}catch(e){}}
+function retenir(){passe.push({...P});if(passe.length>80)passe.shift();$("annuler").disabled=false}
+function refaire(){son=rendre(P);dessine();try{localStorage.setItem("atelier",JSON.stringify(P))}catch(e){}}
+function change(q,lire=true){retenir();P={...D,...q};affiche();refaire();if(lire)jouer()}
+function audio(){if(!ctx)ctx=new AudioContext({sampleRate:SR});if(ctx.state==="suspended")ctx.resume();return ctx}
+function stop(){if(src){src.onended=null;try{src.stop()}catch(e){}src=null}$("tete").style.display="none";$("jouer").textContent="▶ Écouter"}
+function jouer(x=son){stop();const a=audio(),b=a.createBuffer(1,x.length,SR);b.copyToChannel(x,0);src=a.createBufferSource();src.buffer=b;const g=a.createGain();src.connect(g).connect(a.destination);
+ const c=+$("frein").value,d=x.length/SR,boucle=$("boucle").getAttribute("aria-pressed")==="true",fin=c&&c<d?c:d;t0=a.currentTime+.01;
+ if(fin<d){g.gain.setValueAtTime(1,t0+fin);g.gain.setTargetAtTime(0,t0+fin,.07)}
+ src.start(t0);src.stop(t0+Math.min(d,fin+.4));src.onended=()=>{stop();if(boucle)setTimeout(()=>{if(!src&&$("boucle").getAttribute("aria-pressed")==="true")jouer(x)},350)};
+ $("jouer").textContent="■ Arrêter";$("tete").style.display="block";requestAnimationFrame(avance)}
+function avance(){if(!src)return;$("tete").style.left=Math.min(Math.max((ctx.currentTime-t0)/(son.length/SR),0),1)*100+"%";requestAnimationFrame(avance)}
+function fondMoteur(oui){const a=audio();if(!oui){if(bruit){bruit.stop();bruit=null}return}
+ const n=SR*4,b=a.createBuffer(1,n,SR),x=b.getChannelData(0),r=hasardDe(5);let l=0,m=0;for(let i=0;i<n;i++){const t=i/SR;let s=0;for(let h=1;h<=14;h++)s+=Math.sin(2*Math.PI*95*h*t+h*h)*(h%2?.7:1)/h**.8;l+=.09*(normal(r)-l);m+=.35*(s*.22+l*1.6-m);x[i]=m*.3}
+ bruit=a.createBufferSource();bruit.buffer=b;bruit.loop=true;bruit.connect(a.destination);bruit.start()}
+function dessine(){const c=$("spectre"),W=c.width=Math.max(300,c.clientWidth),H=c.height=128,g=c.getContext("2d"),im=g.createImageData(W,H),N=1024,re=new Float32Array(N),fi=new Float32Array(N),x=son;
+ const rev=dessine.rev||(dessine.rev=Uint16Array.from({length:N},(_,i)=>{let q=0;for(let k=0;k<10;k++)q|=(i>>k&1)<<9-k;return q}));let tab=[],mx=-99;const pas=2;
+ for(let X=0;X<W;X+=pas){const o=Math.floor(X/W*x.length)-N/2;for(let i=0;i<N;i++){re[rev[i]]=(x[o+i]||0)*(.5-.5*Math.cos(2*Math.PI*i/N));fi[i]=0}
+  for(let s=2;s<=N;s*=2){const h=s/2;for(let j=0;j<h;j++){const C=Math.cos(2*Math.PI*j/s),S=-Math.sin(2*Math.PI*j/s);for(let i=j;i<N;i+=s){const v=i+h,a=re[v]*C-fi[v]*S,b=re[v]*S+fi[v]*C;re[v]=re[i]-a;fi[v]=fi[i]-b;re[i]+=a;fi[i]+=b}}}
+  const col=new Float32Array(H);for(let y=0;y<H;y++){const k=Math.min(N/2-1,Math.max(1,Math.round(150*2**((1-y/H)*6.4)/SR*N)));col[y]=10*Math.log10(re[k]*re[k]+fi[k]*fi[k]+1e-7);if(col[y]>mx)mx=col[y]}tab.push(col)}
+ tab.forEach((col,i)=>{for(let y=0;y<H;y++){const v=Math.max(0,1+(col[y]-mx)/52);for(let d=0;d<pas&&i*pas+d<W;d++){const q=(y*W+i*pas+d)*4;im.data[q]=13+242*Math.min(1,v*1.5);im.data[q+1]=17+225*Math.max(0,v*1.7-.75);im.data[q+2]=20+190*Math.max(0,v*3-2.1);im.data[q+3]=255}}});g.putImageData(im,0,0);
+ const p=choisi>=0?six[choisi]:P;if(p.cou>0&&p.gate>0){const T=x.length/SR,X=t=>t/T*W,Y=q=>8+(1-q)*(H-22),o=p.coul/1000;g.fillStyle="#7fd6ff";g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.moveTo(0,Y(1));let q=1;for(const e of soupape(p)){g.fillRect(X(e.t),H-5,Math.max(X(o),2),5);g.lineTo(X(e.t),Y(q));g.lineTo(X(e.t+o),Y(q=e.q))}g.lineTo(W,Y(q));g.stroke()}
+ $("legende").hidden=!(p.cou>0&&p.gate>0)}
+/* six sons proches */
+function tire(){const e=$("ecart").value/100;six=Array.from({length:6},()=>{const q={...P,graine:1+Math.floor(Math.random()*9999)};for(const c of TOUS){if(figes.has(c.gr)||c.k==="vol"||c.gr===9)continue;if(Math.random()<.45)continue;
+  if(["note","air","metal","frot","stut","voisine","reso","harm","cou","pla"].includes(c.k)&&q[c.k]===0&&Math.random()>e)continue;
+  const log=["haut","airhz","clair","resohz","frot0","frot1","stut0","stut1","duree","attaque","couh0","couh1","coul","couv0","couv1","coud","plad","plah0","plah1"].includes(c.k);let v=log?q[c.k]*2**(normal(Math.random)*e*1.1):q[c.k]+normal(Math.random)*e*.55*(c.max-c.min);q[c.k]=+(Math.round(Math.min(c.max,Math.max(c.min,v))/c.pas)*c.pas).toFixed(3)}return q});choisi=-1;marque()}
+function marque(){document.querySelectorAll("#tuiles button").forEach((b,i)=>b.setAttribute("aria-pressed",i===choisi));$("garder").disabled=choisi<0}
+for(let i=0;i<6;i++){const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-label","Son proche "+(i+1));b.onclick=()=>{choisi=i;marque();son=rendre(six[i]);dessine();jouer();dit("Son proche "+(i+1)+". S'il est mieux, clique « Garder celui-ci ».")};$("tuiles").append(b)}
+$("garder").onclick=()=>{change(six[choisi],false);tire();dit("Gardé. Voici six nouveaux sons autour de celui-là.","bien")};$("autres").onclick=()=>{tire();refaire();dit("Six autres sons, clique pour écouter.")};
+$("ecart").oninput=()=>$("ecartv").textContent=$("ecart").value+" %";$("ecart").onchange=()=>tire();$("ecart").oninput();
+/* departs, favoris */
+for(const [n,t,q] of DEPARTS){const b=document.createElement("button");b.innerHTML=`${n}<small>${t}</small>`;b.onclick=()=>{change(q);$("nom").value="";tire();dit("Départ : "+n+".")};$("departs").append(b)}
+for(const [nom,fini,ks,v] of [["la plainte","Plainte de fin",["plat","plad","plah0","plah1","plar","plam"],{pla:75}],["le couinement","Couinement du turbo",["couh0","couh1","coul","couv0","couv1","coud","coug","coui","coub","cous"],{cou:80}]]){const b=document.createElement("button");b.innerHTML="+ Ajouter "+nom+" à mon son<small>Garde tous tes réglages actuels</small>";b.onclick=()=>{retenir();for(const k of ks)P[k]=D[k];Object.assign(P,v);affiche();refaire();jouer();tire();dit("C'est ajouté à ton son. Règle-le dans « "+fini+" ».","bien")};$("departs").prepend(b)}
+function listeFav(){$("favoris").replaceChildren(...favoris.map((f,i)=>{const d=document.createElement("div");d.className="fav";const a=document.createElement("button"),x=document.createElement("button");a.textContent=f.nom;a.onclick=()=>{change(f.p);$("nom").value=f.nom;tire();if(f.p.vrai>0&&!vraiSon)dit("Ce son utilise un fichier : recharge-le pour l'entendre en entier.","mal")};x.textContent="✕";x.setAttribute("aria-label","Retirer "+f.nom);x.onclick=()=>{favoris.splice(i,1);garde()};d.append(a,x);return d}))}
+function garde(){listeFav();try{localStorage.setItem("atelier_favoris",JSON.stringify(favoris))}catch(e){}if(pont)fetch("/favoris",{method:"POST",headers:{"X-Atelier":"1"},body:JSON.stringify(favoris)}).catch(()=>{})}
+$("sauver").onclick=()=>{const n=$("nom").value.trim()||"Son "+(favoris.length+1),i=favoris.findIndex(f=>f.nom===n);if(i>=0)favoris[i].p={...P};else favoris.unshift({nom:n,p:{...P}});garde();dit("« "+n+" » est gardé.","bien")};
+/* vrai son */
+$("fichier").onchange=async e=>{const f=e.target.files[0];if(!f)return;dit("Lecture de "+f.name+"…");try{const b=await new OfflineAudioContext(1,SR,SR).decodeAudioData(await f.arrayBuffer()),x=new Float32Array(b.length);for(let c=0;c<b.numberOfChannels;c++){const y=b.getChannelData(c);for(let i=0;i<x.length;i++)x[i]+=y[i]/b.numberOfChannels}
+  let m=0;for(let i=0;i<x.length;i+=3)m+=x[i]*x[i];const k=1/Math.sqrt(m/(x.length/3)+1e-9);for(let i=0;i<x.length;i++)x[i]*=k;vraiSon={x,sr:b.sampleRate,nom:f.name};$("c_vdeb").max=Math.max(.1,b.duration-.1).toFixed(2);TOUS.find(c=>c.k==="vdeb").max=+$("c_vdeb").max;
+  change({...P,vrai:100,vdeb:0,note:0,voisine:0,air:0,metal:0,stut:0,frot:0,chute:0,perte:0,duree:Math.min(3,Math.max(.5,b.duration))});dit(f.name+" chargé, seul pour l'instant. Choisis le passage avec « Début du passage », en bas des réglages.","bien")}catch(x){dit("Ce fichier ne contient pas de son lisible par le navigateur.","mal")}};
+/* boutons */
+$("jouer").onclick=()=>src?stop():jouer();
+for(const k of ["boucle","moteur"])$(k).onclick=()=>{const o=$(k).getAttribute("aria-pressed")!=="true";$(k).setAttribute("aria-pressed",o);if(k==="moteur")fondMoteur(o);else if(o&&!src)jouer()};
+$("frein").onchange=()=>jouer();
+$("annuler").onclick=()=>{if(!passe.length)return;P=passe.pop();$("annuler").disabled=!passe.length;affiche();refaire();jouer()};
+const nomSon=()=>$("nom").value.trim()||"Mon son";
+$("wav").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([enWav(son)],{type:"audio/wav"}));a.download=nomSon().replace(/[^\wÀ-ÿ -]/g,"")+".wav";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dit("Son téléchargé.","bien")};
+$("jeu").onclick=async()=>{if(!pont){dit("Pour envoyer dans le jeu, ouvre la page avec « Atelier du son.bat », dans le dossier du projet.","mal");return}$("jeu").disabled=true;
+ try{const p=choisi>=0?six[choisi]:P,suit=pilotable(p)&&suitOk,b64=y=>{const b=new Uint8Array(enWav(y));let s="";for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)};let corps={nom:nomSon(),reglages:p};
+  if(suit){const q=banque(p);corps={...corps,soupape:{fall:q.fall,niveaux:q.niveaux.map(n=>({...n,prises:n.prises.map(x=>({...x,son:b64(x.son)}))}))}}}else{const x=new Float32Array(son.length+SR*.4);x.set(son);corps={...corps,duree:son.length/SR,wav:b64(x)}}
+  const r=await fetch("/jeu",{method:"POST",headers:{"X-Atelier":"1"},body:JSON.stringify(corps)}),j=await r.json();if(!j.ok)throw Error(j.erreur);
+  dit(j.jeu?suit?"C'est dans le jeu, et c'est le turbo de la voiture qui le pilote. En voiture, appuie sur alt T pour le prendre.":"C'est dans le jeu, mais figé : pour qu'il suive le turbo, il faut « Un cri = une ouverture de la soupape », sans plainte ni sifflement. En voiture, appuie sur alt T pour le prendre.":j.vieux?"Son rangé dans le projet. Le calculateur installé dans le jeu est trop ancien pour lui : demande-moi de le mettre à jour.":"Son rangé dans le projet, mais le dossier du jeu est introuvable.",j.jeu?"bien":"mal")}catch(e){dit("L'envoi a raté : "+e.message,"mal")}$("jeu").disabled=false};
+addEventListener("keydown",e=>{if(e.target.matches("input[type=text],select"))return;if(e.code==="Space"&&!e.target.matches("button,input[type=checkbox]")){e.preventDefault();src?stop():jouer()}if((e.ctrlKey||e.metaKey)&&e.key==="z"){e.preventDefault();$("annuler").click()}});
+let largeur=0;addEventListener("resize",()=>{clearTimeout(largeur);largeur=setTimeout(dessine,150)});
+async function signe(){try{const r=await fetch("/etat",{headers:{"X-Atelier":"1"}});const j=await r.json();suitOk=!!j.soupape;const neuf=!pont;pont=true;return neuf?j:null}catch(e){pont=false;return null}}
+(async()=>{try{const v=JSON.parse(localStorage.getItem("atelier"));if(v){P={...D,...v,vrai:0};if(P.plam===45)P.plam=0;if(P.courn>0&&v.gate===undefined||P.gate>0&&P.coui===0&&P.couv1===4.5)Object.assign(P,SOUPAPE);if(P.stut===88&&P.sec===3.5)Object.assign(P,{stut:28,sec:.6,air:30})}favoris=JSON.parse(localStorage.getItem("atelier_favoris"))||[]}catch(e){}
+ affiche();refaire();tire();listeFav();if(location.protocol.startsWith("http")){const j=await signe();if(j&&j.favoris&&j.favoris.length){favoris=j.favoris;listeFav()}setInterval(signe,30000)}})();
+</script>
+</body>
+</html>

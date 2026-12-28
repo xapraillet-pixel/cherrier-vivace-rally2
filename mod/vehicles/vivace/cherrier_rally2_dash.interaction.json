@@ -1,0 +1,113 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "cherrier_r2_screen": {
+      "order": 35.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.nextMode() end",
+      "title": "Display: road / warm-up / stage",
+      "desc": "Changes the display mode. Warm-up works with the car stopped, in neutral, handbrake on"
+    },
+    "cherrier_r2_launch": {
+      "order": 36.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.toggleLaunch() end",
+      "title": "Launch control",
+      "desc": "Stage mode, handbrake on, press, full throttle, then release the handbrake"
+    },
+    "cherrier_r2_screen_road": {
+      "order": 37.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.setMode(1) end",
+      "title": "Display: road",
+      "desc": "All the information"
+    },
+    "cherrier_r2_screen_warm": {
+      "order": 38.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.setMode(2) end",
+      "title": "Display: warm-up",
+      "desc": "Brings the engine and the brakes to temperature with the car stopped"
+    },
+    "cherrier_r2_screen_stage": {
+      "order": 39.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.setMode(3) end",
+      "title": "Display: stage",
+      "desc": "Driver display: gear, revs and shift lights only"
+    },
+    "cherrier_r2_screen_back": {
+      "order": 40.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.previousMode() end",
+      "title": "Display: previous mode",
+      "desc": "Goes back to the previous display mode"
+    },
+    "cherrier_r2_page": {
+      "order": 41.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.nextPage() end",
+      "title": "Centre display: next page",
+      "desc": "Main page or set-up page"
+    },
+    "cherrier_r2_dim": {
+      "order": 42.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.toggleDim() end",
+      "title": "Displays: day / night",
+      "desc": "Lowers the brightness of both displays"
+    },
+    "cherrier_r2_trip": {
+      "order": 43.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.resetTrip() end",
+      "title": "Trip distance: reset to zero",
+      "desc": "Sets the trip distance of the displays back to zero"
+    },
+    "cherrier_r2_peak": {
+      "order": 44.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.resetPeak() end",
+      "title": "Highest boost: reset to zero",
+      "desc": "Clears the highest boost shown on the displays"
+    },
+    "cherrier_r2_highbeam": {
+      "order": 45.0,
+      "onDown": "electrics.toggle_highbeams()",
+      "title": "High beams on / off",
+      "desc": "Switches between low and high beams, headlights must be on"
+    },
+    "cherrier_r2_ignition": {
+      "order": 46.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.toggleIgnition() end",
+      "title": "Ignition: on / off",
+      "desc": "Step 1 to start the car. Then press START"
+    },
+    "cherrier_r2_start": {
+      "order": 47.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.startEngine() end",
+      "title": "START engine",
+      "desc": "One short press starts the engine. Also switches the ignition on if it is off"
+    },
+    "cherrier_r2_master": {
+      "order": 48.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.masterOff() end",
+      "title": "Master switch: everything off",
+      "desc": "Cuts the engine, the ignition and the displays. Press START to go again"
+    },
+    "cherrier_r2_notes_earlier": {
+      "order": 49.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.moveNotes(true) end",
+      "title": "Co-driver: read pace notes earlier",
+      "desc": "Rally stages only. The co-driver calls each corner sooner"
+    },
+    "cherrier_r2_notes_later": {
+      "order": 50.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.moveNotes(false) end",
+      "title": "Co-driver: read pace notes later",
+      "desc": "Rally stages only. The co-driver calls each corner closer to it"
+    },
+    "cherrier_r2_lightpod": {
+      "order": 51.0,
+      "onDown": "electrics.toggle_fog_lights()",
+      "title": "Light pod",
+      "desc": "Switches the bonnet light pod and the corner lights on or off"
+    },
+    "cherrier_r2_maplight": {
+      "order": 52.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.toggleMapLight() end",
+      "title": "Co-driver map light",
+      "desc": "Switches the reading light above the co-driver on or off"
+    }
+  }
+}

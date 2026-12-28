@@ -1,0 +1,53 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "cherrier_r2_whistle": {
+      "order": 30.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_ecu') if c then c.nextWhistle() end",
+      "title": "Pressure release: next sound",
+      "desc": "Changes the pressure release heard while braking. Plays a sample when the car is stopped"
+    },
+    "cherrier_r2_volume": {
+      "order": 31.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_ecu') if c then c.nextVolume() end",
+      "title": "Pressure release: volume",
+      "desc": "Changes its loudness"
+    },
+    "cherrier_r2_exhaust": {
+      "order": 32.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_ecu') if c then c.nextExhaust() end",
+      "title": "Exhaust under braking: volume",
+      "desc": "Changes the loudness of the exhaust while the anti-lag works"
+    },
+    "cherrier_r2_tone": {
+      "order": 33.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_ecu') if c then c.nextTone() end",
+      "title": "Exhaust tone: next",
+      "desc": "Changes the exhaust tone"
+    },
+    "cherrier_r2_als": {
+      "order": 34.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_ecu') if c then c.nextLevel() end",
+      "title": "Anti-lag: high / low / off",
+      "desc": "Changes the anti-lag level"
+    },
+    "cherrier_r2_wet": {
+      "order": 40.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_ecu') if c then c.toggleWet() end",
+      "title": "Engine map: dry / wet",
+      "desc": "Wet map in stage mode: less boost, low anti-lag"
+    },
+    "cherrier_r2_bias_front": {
+      "order": 41.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_brakes') if c then c.moreFront() end",
+      "title": "Brake bias: more front",
+      "desc": "One percent at a time"
+    },
+    "cherrier_r2_bias_rear": {
+      "order": 42.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_brakes') if c then c.moreRear() end",
+      "title": "Brake bias: more rear",
+      "desc": "One percent at a time"
+    }
+  }
+}

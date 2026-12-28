@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Écrans de la Rally2</title>
+<style>
+:root{--fond:#d9dee1;--plaque:#eceff0;--trait:#b4bdc2;--encre:#15191c;--gris:#4c5861;--rouge:#b92c1a;--ecran:#0b0d0f;--touche:#4b5157}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,button,.din,th,output{font-family:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif}
+main,header{max-width:1240px;margin:auto;padding:0 28px}
+header{padding-top:36px;padding-bottom:22px}h1{font-size:clamp(34px,5vw,54px);line-height:1.02;margin:0 0 10px;font-weight:700;font-stretch:85%;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:0;max-width:62ch;color:var(--gris)}
+h2{font-size:32px;line-height:1.1;margin:0 0 10px;font-stretch:85%}h3{font-size:20px;margin:0 0 4px}
+section{padding:52px 0 0}section>p,.txt p{max-width:64ch;margin:0 0 14px}
+canvas{display:block;width:100%;height:auto;background:#000}
+.ecran{background:var(--ecran);padding:10px;border-radius:9px}.ecran+figcaption,figcaption{font-size:14px;color:var(--gris);margin-top:7px}figure{margin:0;min-width:0}
+.poste{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.cond{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font-size:16px;line-height:1.2;color:var(--encre);background:var(--plaque);border:1px solid var(--trait);border-radius:6px;padding:11px 14px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:hover{border-color:var(--encre)}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.cond .tenir{background:var(--encre);color:#fff;border-color:var(--encre);user-select:none;-webkit-user-select:none}.cond .tenir.on{background:var(--rouge);border-color:var(--rouge)}
+kbd{font:600 13px/1 Consolas,monospace;border:1px solid currentColor;border-radius:4px;padding:2px 5px;opacity:.75;white-space:nowrap}
+.pave{position:relative;aspect-ratio:19/15.4;background:#24282b;border-radius:14px;box-shadow:inset 0 0 0 1px #3c4246;margin-top:18px}
+.pave button{position:absolute;transform:translate(-50%,-50%);width:12.2%;height:13.8%;min-height:0;padding:0;border:1px solid #6b7278;border-radius:6px;background:var(--touche);color:#fff;font-size:clamp(10px,1.05vw,14px);font-weight:600;display:grid;place-items:center}
+.pave button:hover,.pave button:focus-visible{background:#6a7178}.pave button:active{background:#8a9299}
+.pave .rond{border-radius:50%;width:11.2%;height:auto;aspect-ratio:1}
+.pave .m{color:#fff;font-weight:600;position:absolute;left:0;right:0;bottom:2.5%;text-align:center;font-size:13px;letter-spacing:.06em}
+.info{margin-top:12px;background:var(--plaque);border-radius:8px;padding:12px 15px;min-height:104px;font-size:16px}.info b{display:block;font-size:18px}
+.msg{min-height:26px;margin-top:10px;font-weight:600}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}.duo.haut{align-items:start}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}.trio p{margin:6px 0 0;font-size:16px}.trio h3{margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--rouge);height:32px;margin:6px 0 0}
+output{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+ol.pas{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}ol.pas button{width:100%;text-align:left;display:grid;grid-template-columns:28px 1fr;gap:4px 10px;font-size:18px;font-weight:600}ol.pas span{grid-column:2;font:400 15px/1.45 "Segoe UI",system-ui,sans-serif}ol.pas i{font-style:normal;grid-row:1/3}
+.table{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--trait);vertical-align:top}th{font-size:15px;color:var(--gris);font-weight:600}td:first-child{font-weight:600}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+img{display:block;width:100%;height:auto;border-radius:9px}footer{padding:56px 0 60px}footer ul{margin:0;padding-left:20px;max-width:70ch}footer li{margin-bottom:8px}
+@media(max-width:860px){main,header{padding-left:16px;padding-right:16px}.poste,.duo{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.pave button{font-size:12px}section{padding-top:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><h1>Les écrans de la Rally2</h1><p>Ce sont les vrais écrans du mod. La conduite autour est simplifiée. Roule, appuie sur les boutons, regarde ce qui change.</p></header>
+<main>
+<div class="poste" id="poste">
+ <div><figure><div class="ecran"><canvas id="cc" width="1024" height="640" role="img" aria-label="Écran central"></canvas></div><figcaption>Écran central, tourné vers le copilote</figcaption></figure>
+  <div class="cond">
+   <button class="tenir" data-h="thr">Gaz <kbd>Z</kbd></button><button class="tenir" data-h="brk">Frein <kbd>S</kbd></button>
+   <button id="hb" aria-pressed="true">Frein à main <kbd>F</kbd></button><button id="gm">Rapport − <kbd>A</kbd></button><button id="gp">Rapport + <kbd>E</kbd></button><button id="auto" aria-pressed="true">Passage auto</button><button id="froid">Refroidir la voiture</button>
+  </div><p class="msg" id="msg" role="status"></p></div>
+ <div><figure><div class="ecran"><canvas id="cd" width="658" height="384" role="img" aria-label="Écran du pilote"></canvas></div><figcaption>Écran du pilote, au-dessus de la jante</figcaption></figure>
+  <div class="pave" id="pave" role="group" aria-label="Boîtier de boutons"><div class="m din">RACEWARE</div></div>
+  <div class="info" id="info"><b>Le boîtier de boutons</b>Passe la souris sur un bouton pour savoir ce qu’il fait. En jeu aussi, tu cliques dessus dans l’habitacle.</div></div>
+</div>
+
+<section><h2>Où ils sont</h2><div class="duo"><figure><img src="@PHOTO@" alt="Vue du pilote : petit écran au-dessus de la jante, grand écran au centre, tourné vers le copilote"></figure><div class="txt"><p>Le petit écran est pour le pilote. En spéciale, il ne garde que le rapport, le régime et les barres de couleur.</p><p>Le grand écran est pour le copilote et l’assistance. Il garde toutes les infos, même en spéciale.</p></div></div></section>
+
+<section><h2>Trois modes</h2><p>Les boutons ROAD, WARM et STAGE choisissent le mode. DISP + et DISP − passent de l’un à l’autre, <kbd>Alt G</kbd> aussi.</p>
+<div class="trio">
+ <div><div class="ecran"><canvas data-demo="m1" width="658" height="384"></canvas></div><h3>ROAD, la liaison</h3><p>Vitesse, eau, huile, rapport, clignotants et feux. Moteur calmé : 0,4 bar de moins et pas d’anti-lag.</p></div>
+ <div><div class="ecran"><canvas data-demo="m2" width="658" height="384"></canvas></div><h3>WARM-UP, la chauffe</h3><p>Eau, huile et freins, avec la température à atteindre. La voiture chauffe toute seule à l’arrêt.</p></div>
+ <div><div class="ecran"><canvas data-demo="m3" width="658" height="384"></canvas></div><h3>STAGE, la spéciale</h3><p>Le strict minimum pour le pilote. Pression complète et anti-lag disponible.</p></div>
+</div></section>
+
+<section><h2>Quand passer le rapport</h2><div class="duo"><div class="ecran"><canvas data-demo="led" width="658" height="384"></canvas></div><div class="txt"><p>Les barres montent des deux côtés, pour les voir du coin de l’œil. Rien avant 5 000 tr/min, puis vert, jaune, rouge.</p><p>À 7 000 tr/min tout clignote en rouge : passe le rapport.</p><label for="rpm">Régime : <output id="rpmo"></output></label><input id="rpm" type="range" min="2000" max="7400" step="20" value="6300"></div></div></section>
+
+<section><h2>Le départ</h2><div class="duo haut"><div class="ecran"><canvas data-demo="lc" width="658" height="384"></canvas></div><div class="txt"><p>Le launch control bloque le moteur à 4 500 tr/min, plein gaz, jusqu’à ce que tu lâches le frein à main. Clique sur chaque étape.</p><ol class="pas" id="lcp"></ol></div></div></section>
+
+<section><h2>La chauffe</h2><div class="duo"><figure><div class="ecran"><canvas data-demo="ch" data-c width="1024" height="640"></canvas></div></figure><div class="txt"><p>Il faut le moteur allumé, le frein à main serré et le point mort. S’il manque quelque chose, l’écran dit quoi : START ENGINE, HANDBRAKE ON ou SELECT NEUTRAL.</p><p>Le ralenti monte à 2 000 tr/min, puis 3 000 quand l’huile passe 50 °C. Les freins chauffent en même temps, à une vitesse réglable dans Tuning. Bleu : froid. Orange : ça vient. Vert : bon.</p><label for="tps">Depuis le début : <output id="tpso"></output></label><input id="tps" type="range" min="0" max="490" step="5" value="300"><p>Voiture froide à 20 °C : environ 8 minutes. Voiture déjà tiède : un peu plus de 3 minutes. Temps calculés, pas mesurés en jeu.</p></div></div></section>
+
+<section><h2>Les réglages</h2><div class="duo haut"><div class="ecran"><canvas data-demo="set" data-c width="1024" height="640"></canvas></div><div class="txt"><p>Le bouton PAGE affiche cette liste. À gauche le réglage, au milieu le bouton qui le change, à droite sa valeur. La ligne du bas reste visible sur toutes les pages.</p><div class="table"><table><tr><th>Carte moteur</th><th>Pression</th><th>Anti-lag</th></tr><tr><td>ROAD</td><td>0,4 bar de moins</td><td>Coupé</td></tr><tr><td>STAGE</td><td>Complète</td><td>HIGH, LOW ou OFF, à toi de choisir</td></tr><tr><td>WET</td><td>0,3 bar de moins</td><td>LOW au maximum</td></tr></table></div><p style="margin-top:14px">La carte suit le mode de l’écran. Le bouton pluie met WET à la place de STAGE. La répartition de freinage bouge de 1 % à la fois, 8 % au plus de chaque côté.</p></div></div></section>
+
+<section><h2>Les alertes</h2><div class="duo"><div class="ecran"><canvas data-demo="al" data-c width="1024" height="640"></canvas></div><div class="txt"><p>Une alerte prend la place du bandeau du haut. Rouge clignotant : arrête-toi, sur les deux écrans. Jaune : à surveiller, 5 secondes sur l’écran du pilote, puis sur l’écran central seulement. « +1 » veut dire qu’il y a une autre alerte derrière.</p><div class="choix" id="alb"></div><p id="alt" style="margin-top:14px" role="status"></p></div></div></section>
+
+<section><h2>Touches du clavier</h2><p>Seules ces touches sont déjà réglées. Toutes les autres fonctions des écrans se cliquent sur le boîtier, et tu peux leur donner une touche dans les commandes du jeu.</p><div class="table"><table><tr><th>Touche</th><th>Effet</th></tr><tr><td>Alt G</td><td>Mode suivant : ROAD, WARM-UP, STAGE</td></tr><tr><td>Alt K</td><td>Launch control</td></tr><tr><td>Alt J</td><td>Anti-lag : HIGH, LOW, OFF</td></tr><tr><td>Alt R</td><td>Carte pluie</td></tr><tr><td>Alt B</td><td>Freinage 1 % plus à l’avant</td></tr><tr><td>Alt Y</td><td>Freinage 1 % plus à l’arrière</td></tr></table></div></section>
+
+<footer><h2>À savoir</h2><ul><li>Les écrans ont été essayés en jeu le 28 décembre 2026. Le démarrage, les alertes et les titres corrigés ensuite, pas encore.</li><li>Les écrans restent en anglais, comme tout le mod.</li><li>Sur cette page, la chauffe du haut tourne 30 fois plus vite. Le moteur, la vitesse et la pression y sont approchés, avec les rapports de boîte de la version terre.</li></ul></footer>
+</main>
+<script>
+"use strict";
+const LOGO_URL="@LOGO@";
+// le vrai fichier screen.html du mod, enferme dans une fabrique : un exemplaire par ecran
+function makeScreen(){const cv=document.createElement("canvas");cv.width=cv.height=1024;const W={},off={v:0},D={now:()=>Date.now()+off.v},doc={getElementById:()=>cv};
+(function(window,document,Date){
+@ECRAN@
+})(W,doc,D);
+return{cv,draw(e,skip){W.updateData({electrics:e,customModules:{environmentData:{temperatureEnv:14},combustionEngineData:{currentPower:e.power||0}}});if(skip&&!off.v){off.v=2000;this.draw(e)}},
+blit(c,centre){const g=c.getContext("2d");centre?g.drawImage(cv,0,0,1024,640,0,0,1024,640):g.drawImage(cv,0,640,658,384,0,0,658,384)}}}
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),PSI=14.5038;
+
+// ---------- voiture simplifiee + programme du tableau de bord (memes regles que le script du mod)
+const R=[0,2.95,2.11,1.6,1.26,1.01].map(x=>x*4.88),RAY=.31;
+const LV=["high","low","off"],NM=["","ROAD","WARM-UP","STAGE"];
+const c={ign:2,run:true,v:0,gear:0,rpm:900,boost:0,thr:0,brk:0,hb:1,lights:1,left:0,right:0,haz:0,fog:0,flash:0,horn:0,fuel:31.4,trip:12430,trip0:0,peak:0,water:88,oil:97,bF:140,bR:120,mode:1,page:1,dim:0,launch:0,lt:0,warm:0,prog:0,chosen:0,wet:false,bias:.60,auto:true};
+let msgT=0;const say=t=>{$("#msg").textContent=t;msgT=performance.now()+4500};
+const map=()=>c.mode!==3?1:c.wet?3:2,als=()=>Math.max(c.chosen,[0,2,0,1][map()]);
+function setMode(m,q){c.mode=clamp(m,1,3);if(c.mode!==3)c.launch=0;if(c.mode!==2)c.warm=0;if(!q)say("Mode "+NM[c.mode])}
+function launch(){if(c.launch){c.launch=0;say("Launch control coupé")}else if(c.mode!==3)say("Launch control : passe d’abord en mode STAGE");else if(!c.hb||c.v>.5)say("Launch control : arrête-toi et serre le frein à main");else{c.launch=1;c.lt=0;say("Launch control armé : plein gaz, puis lâche le frein à main")}}
+const part=(v,t)=>clamp((v-20)/(t-20),0,1);
+function shift(d){const g=clamp(c.gear+d,0,5);if(d<0&&g>0&&c.v*R[g]/RAY*9.549>7600)return say("Trop vite pour descendre un rapport");c.gear=g}
+function step(dt){
+ if(c.run&&c.auto){if(c.thr&&c.gear===0&&c.mode!==2||c.launch&&!c.gear)c.gear=1;if(!c.hb&&c.gear){if(c.rpm>7050&&c.gear<5&&c.thr)c.gear++;else if(c.rpm<3700&&c.gear>1)c.gear--}if(c.hb&&!c.thr&&c.v<.3&&!c.launch)c.gear=0}
+ c.lt+=dt;if(c.launch===3){if(c.lt>1.5)c.launch=0}else if(c.launch&&!c.hb){c.launch=c.launch===2?3:0;c.lt=0}else if(c.launch===1&&c.thr>.8&&c.rpm>4050)c.launch=2;else if(c.launch===2&&c.thr<.5)c.launch=1;
+ const lim=c.launch===1||c.launch===2?4500:7400;
+ if(c.mode===2){c.prog=Math.min(part(c.water,80),part(c.oil,90),part(c.bF,295),part(c.bR,295));c.warm=!c.run?1:!c.hb||c.v>.5?2:c.gear?3:(c.prog>=1||c.warm===5&&c.prog>.93)?5:4}
+ const idle=c.warm===4?(c.oil<50?2000:3000):900,wheel=c.gear?c.v*R[c.gear]/RAY*9.549:0;let tgt;
+ if(!c.run)tgt=0;else if(!c.gear||c.hb)tgt=c.thr?lim:idle;else tgt=Math.max(wheel,c.thr?3300:idle);
+ c.rpm+=(tgt-c.rpm)*Math.min(1,dt*(c.gear&&!c.hb?14:5));if(c.rpm>lim)c.rpm=lim-Math.random()*60;
+ let a=0;if(c.run&&c.thr&&c.gear&&!c.hb&&wheel<lim)a=Math.min(7.2,150/Math.max(c.v,4));a-=.0011*c.v*c.v*.6+(c.v>.1?.12+(c.gear&&!c.thr?1.4:0):0)+c.brk*9+c.hb*6*(c.v>0);c.v=Math.max(0,c.v+a*dt);
+ const cut=[0,5.8,0,4.35][map()],hold=[13,7,0][als()];let b=c.run?c.thr?(21.75-cut)*clamp((c.rpm-1000)/2000,0,1):(c.rpm>2500&&c.v>3?hold:0):0;c.boost+=(b-c.boost)*Math.min(1,dt*(b>c.boost?5:3));c.peak=Math.max(c.peak,c.boost);
+ c.trip+=c.v*dt;c.fuel=Math.max(0,c.fuel-c.thr*c.run*dt*.006);
+ if(c.warm===4){const k=dt*30;c.water=Math.min(84,c.water+.1245*k);c.oil=Math.min(93,c.oil+.1435*k);c.bF=Math.min(300,c.bF+1.18*k);c.bR=Math.min(300,c.bR+1.18*k)}
+ else{if(c.run&&c.v>5){c.water+=(88-c.water)*dt*.03;c.oil+=(97-c.oil)*dt*.03}const h=c.brk*c.v*dt;c.bF+=h*2.1-(c.bF-14)*dt*.004*(1+c.v*.2);c.bR+=h*1.4-(c.bR-14)*dt*.004*(1+c.v*.2)}
+}
+const el=()=>({ignitionLevel:c.ign,engineRunning:c.run?1:0,rpmTacho:c.rpm,wheelspeed:c.v,gear:c.gear,turboBoost:c.boost,watertemp:c.water,oiltemp:c.oil,fuelVolume:c.fuel,fuel:c.fuel/35,lowfuel:c.fuel<3.5,parkingbrake:c.hb,highbeam:c.lights===2||c.flash?1:0,lowbeam:c.lights===1?1:0,alsState:LV[als()],signal_left_input:c.left||c.haz,signal_right_input:c.right||c.haz,power:c.thr&&c.run?Math.min(290,c.rpm/5200*290)*(1-[0,.2,0,.15][map()]):0,cr2_trip:c.trip-c.trip0,cr2_peak:c.peak,cr2_map:map(),cr2_bias:c.bias,cr2_launchRPM:4500,cr2_page:c.page,cr2_mode:c.mode,cr2_launch:c.launch,cr2_warm:c.warm,cr2_progress:c.prog,cr2_brakeF:c.bF,cr2_brakeR:c.bR,cr2_dim:c.dim});
+
+// ---------- boitier : positions exactes du modele 3D
+const bias=d=>{c.bias=clamp(Math.round((c.bias+d)*100)/100,.52,.68);say("Répartition : "+Math.round(c.bias*100)+" % à l’avant")};
+const kill=()=>{c.run=false;c.ign=0;c.launch=0;say("Tout est coupé. START pour repartir")};
+const B=[
+["⚠",-.066,.054,"Feux de détresse","Les deux clignotants ensemble.",()=>c.haz^=1,"#c8321e"],["START",-.03,.054,"Démarreur","Un seul appui court lance le moteur. Met aussi le contact s’il est coupé.",()=>{c.ign=2;if(!c.run){c.run=true;say("Moteur en route")}else say("Le moteur tourne déjà")},"#c8321e"],["FLASH",.03,.054,"Appel de phares","Pleins phares tant que tu appuies.",()=>{c.flash=1;setTimeout(()=>c.flash=0,500)},"#1f8a74"],
+["LOW",.068,.036,"Phares","Croisement, puis pleins phares, puis éteints.",()=>c.lights=(c.lights+1)%3,"#a87a12"],["HIGH",.07,.004,"Pleins phares","Passe des croisements aux pleins phares. Les phares doivent être allumés.",()=>{if(c.lights)c.lights=3-c.lights;else say("Allume d’abord les phares")},"#2563b8"],["☀",.07,-.028,"Jour / nuit","Baisse la lumière des deux écrans.",()=>c.dim^=1,"#757c82"],
+["ALS",-.072,.018,"Anti-lag","HIGH, LOW, puis OFF. Garde le turbo en pression quand tu lèves le pied. Coupé en ROAD, limité à LOW sous la pluie. Touche Alt J.",()=>{c.chosen=(c.chosen+1)%3;say("Anti-lag demandé : "+LV[c.chosen].toUpperCase()+(als()!==c.chosen?", mais "+LV[als()].toUpperCase()+" avec cette carte":""))},"#111"],
+["MASTER",-.0765,-.032,"Coupe-circuit","Coupe le contact, le moteur et les écrans.",kill,"#b92c1a"],["IGN",.072,-.056,"Contact","Met ou coupe le contact. Coupé, le moteur s’arrête mais les écrans restent allumés.",()=>{if(c.ign>1){c.run=false;c.ign=1;c.launch=0;say("Contact coupé")}else{c.ign=2;say("Contact mis. START pour lancer le moteur")}},"#757c82"],
+["◄",-.04,.026,"Clignotant gauche","",()=>{c.left^=1;c.right=0}],["►",-.0135,.026,"Clignotant droit","",()=>{c.right^=1;c.left=0}],["FOG",.0135,.026,"Feux de brouillard","Rien ne change sur les écrans.",()=>say("Feux de brouillard "+((c.fog^=1)?"allumés":"éteints"))],["HORN",.04,.026,"Klaxon","Rien ne change sur les écrans.",()=>say("Tut !")],
+["ROAD",-.04,.001,"Mode liaison","Toutes les infos, moteur calmé, anti-lag coupé.",()=>setMode(1)],["STAGE",-.04,-.024,"Mode spéciale","Écran pilote réduit au rapport, au régime et aux barres. Pression complète.",()=>setMode(3)],["RAIN",-.04,-.049,"Carte pluie","En mode STAGE : 0,3 bar de moins et anti-lag sur LOW. Touche Alt R.",()=>{c.wet=!c.wet;say("Carte pluie "+(c.wet?"en service":"coupée")+(c.mode!==3?", utilisée en mode STAGE":""))}],
+["BIAS F",-.0135,.001,"Plus de frein avant","1 % à chaque appui. Touche Alt B.",()=>bias(.01)],["BIAS R",-.0135,-.024,"Plus de frein arrière","1 % à chaque appui. Touche Alt Y.",()=>bias(-.01)],["DISP +",.0135,.001,"Mode suivant","ROAD, WARM-UP, STAGE. Touche Alt G.",()=>setMode(c.mode%3+1)],["DISP −",.0135,-.024,"Mode précédent","STAGE, WARM-UP, ROAD.",()=>setMode((c.mode+1)%3+1)],
+["TRIP",.04,.001,"Compteur à zéro","Remet la distance à zéro, au départ d’un tronçon.",()=>{c.trip0=c.trip;say("Compteur remis à zéro")}],["PEAK",.04,-.024,"Pression maxi à zéro","Efface la plus haute pression du turbo.",()=>{c.peak=0;say("Pression maxi effacée")}],["LC",-.0135,-.049,"Launch control","En STAGE, à l’arrêt, frein à main serré. Touche Alt K.",launch],["WARM",.0135,-.049,"Mode chauffe","La voiture chauffe toute seule : moteur allumé, frein à main, point mort.",()=>setMode(2)],["PAGE",.04,-.049,"Page suivante","Écran central : page principale ou réglages.",()=>c.page=3-c.page]];
+B.forEach(([t,x,y,n,d,f,col])=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.style.left=(x+.095)/.19*100+"%";b.style.top=(.071-y)/.154*100+"%";if(col){b.className=t==="MASTER"?"":"rond";b.style.background=col;if(t==="MASTER"){b.style.height="19%";b.style.width="13.5%"}}
+const i=()=>{const e=$("#info");e.innerHTML="";const h=document.createElement("b");h.textContent=n;e.append(h,d)};b.onmouseenter=b.onfocus=i;b.onclick=()=>{i();f()};$("#pave").append(b)});
+
+// ---------- commandes
+const hold=(k,on)=>{c[k]=on?1:0;document.querySelector(`[data-h=${k}]`).classList.toggle("on",on)};
+document.querySelectorAll("[data-h]").forEach(b=>{const k=b.dataset.h;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);hold(k,true)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>hold(k,false);b.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();hold(k,true)}};b.onkeyup=()=>hold(k,false);b.oncontextmenu=e=>e.preventDefault()});
+const press=(id,f)=>{$(id).onclick=f},hb=()=>{c.hb^=1;$("#hb").setAttribute("aria-pressed",!!c.hb)};
+press("#hb",hb);press("#gm",()=>shift(-1));press("#gp",()=>shift(1));press("#auto",()=>{c.auto=!c.auto;$("#auto").setAttribute("aria-pressed",c.auto)});press("#froid",()=>{c.water=c.oil=c.bF=c.bR=20;c.warm=0;say("Voiture froide. Appuie sur WARM pour la chauffer")});
+const K={z:["thr"],s:["brk"]};addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;const k=e.key.toLowerCase();if(K[k])hold(K[k][0],true);else if(k==="f")hb();else if(k==="a")shift(-1);else if(k==="e")shift(1)});addEventListener("keyup",e=>{const k=K[e.key.toLowerCase()];if(k)hold(k[0],false)});addEventListener("blur",()=>{hold("thr",false);hold("brk",false)});
+
+// ---------- demonstrations
+const base=o=>Object.assign({ignitionLevel:2,engineRunning:1,rpmTacho:3200,wheelspeed:0,gear:0,turboBoost:0,watertemp:88,oiltemp:97,fuelVolume:31.4,fuel:.9,parkingbrake:0,lowbeam:1,alsState:"high",cr2_trip:12430,cr2_peak:21.75,cr2_map:2,cr2_bias:.6,cr2_launchRPM:4500,cr2_page:1,cr2_mode:3,cr2_brakeF:212,cr2_brakeR:164},o);
+const CH=[[0,20,20,20],[60,26,31,113],[120,32,37,193],[180,38,43,257],[240,43,49,300],[300,52,61,300],[360,62,70,300],[420,71,80,300],[480,80,88,300],[490,81,90,300]];
+const chauffe=t=>{let i=CH.findIndex(q=>q[0]>=t);i=Math.max(1,i);const a=CH[i-1],b=CH[i],k=(t-a[0])/(b[0]-a[0]),[w,o,f]=[1,2,3].map(j=>a[j]+(b[j]-a[j])*k);return base({cr2_mode:2,cr2_map:1,alsState:"off",parkingbrake:1,watertemp:w,oiltemp:o,cr2_brakeF:f,cr2_brakeR:f,rpmTacho:t>=490?900:o<50?2000:3000,cr2_warm:t>=490?5:4,cr2_progress:Math.min(part(w,80),part(o,90),part(f,295))})};
+const S={m1:base({cr2_mode:1,cr2_map:1,alsState:"off",gear:3,wheelspeed:19.5,rpmTacho:4100}),m2:chauffe(300),m3:base({gear:4,rpmTacho:6480,wheelspeed:38}),led:base({gear:3}),lc:base(),ch:chauffe(300),set:base({cr2_page:2,rpmTacho:900,parkingbrake:1}),al:base()};
+const rpmF=()=>{const v=+$("#rpm").value;S.led.rpmTacho=v;$("#rpmo").textContent=v.toLocaleString("fr-FR")+" tr/min"};$("#rpm").oninput=rpmF;rpmF();
+const tpsF=()=>{const t=+$("#tps").value;S.ch=chauffe(t);$("#tpso").textContent=(t/60|0)+" min "+String(t%60).padStart(2,"0")+" s"};$("#tps").oninput=tpsF;tpsF();
+const choix=(box,L,f,wrap)=>{const bs=L.map((q,i)=>{const b=document.createElement("button");b.setAttribute("aria-pressed","false");wrap?b.innerHTML=`<i>${i+1}</i>${q[0]}<span>${q[1]}</span>`:b.textContent=q[0];b.onclick=()=>{bs.forEach(o=>o.setAttribute("aria-pressed",o===b));f(q)};const p=wrap?document.createElement("li"):b;if(wrap)p.append(b);$(box).append(p);return b});bs[0].click()};
+choix("#lcp",[["Mets-toi en place","Mode STAGE, arrêté sur la ligne, première, frein à main serré.",{parkingbrake:1,gear:1,rpmTacho:900}],["Appuie sur LC","L’écran affiche LAUNCH en orange.",{parkingbrake:1,gear:1,rpmTacho:900,cr2_launch:1}],["Plein gaz","Le régime se bloque à 4 500. Tout passe au vert, jaune, rouge avec LAUNCH READY.",{parkingbrake:1,gear:1,rpmTacho:4480,cr2_launch:2}],["Lâche le frein à main","La limite saute, tu retrouves tout le régime. Le launch control se coupe seul après 1,5 seconde.",{gear:1,rpmTacho:6200,cr2_launch:3,wheelspeed:9}]],q=>S.lc=base(q[2]),true);
+choix("#alb",[["ENGINE FAILURE","Moteur cassé.",{cr2_alert:1,cr2_alertCount:1,engineRunning:0}],["OIL PRESSURE","Le moteur n’a plus assez d’huile. Coupe tout.",{cr2_alert:2,cr2_alertCount:1}],["WATER TEMP","Eau au-dessus de 110 °C.",{watertemp:114,cr2_alert:3,cr2_alertCount:1}],["OIL TEMP","Huile au-dessus de 135 °C.",{oiltemp:139,cr2_alert:4,cr2_alertCount:1}],["TURBO","Turbo abîmé : moins de pression.",{cr2_alert:5,cr2_alertCount:2,turboBoost:11}],["INTAKE","Admission abîmée, l’échangeur ou ses tuyaux : moins de puissance.",{cr2_alert:6,cr2_alertCount:1,turboBoost:9}],["WATER LEAK","Fuite d’eau : la température va monter.",{cr2_alert:7,cr2_alertCount:1}],["OIL LEAK","Fuite d’huile.",{cr2_alert:8,cr2_alertCount:1}],["ENGINE","Moteur abîmé mais il tourne encore.",{cr2_alert:9,cr2_alertCount:1}],["PUNCTURE","Crevaison.",{cr2_alert:10,cr2_alertCount:1}],["LOW FUEL","Moins de 10 % d’essence.",{fuelVolume:3.1,fuel:.088,lowfuel:1}],["CHECK ENGINE","Le jeu signale un problème moteur.",{checkengine:1}]],q=>{S.al=base(Object.assign({gear:4,rpmTacho:5600,wheelspeed:32,turboBoost:19,power:240},q[2]));$("#alt").textContent=q[1]});
+
+// ---------- affichage : seulement ce qui est visible
+const main=makeScreen(),vis=new Set(),io=new IntersectionObserver(L=>L.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));
+const demos=[...document.querySelectorAll("[data-demo]")];demos.forEach(e=>{e.scr=makeScreen();e.setAttribute("role","img");e.setAttribute("aria-label","Exemple d’écran");io.observe(e)});io.observe($("#poste"));
+let tp=performance.now(),tick=0;function loop(t){requestAnimationFrame(loop);if(t-tp<33)return;const dt=Math.min(.1,(t-tp)/1000);tp=t;
+if(vis.has($("#poste"))){for(let i=0;i<4;i++)step(dt/4);main.draw(el(),!tick++);main.blit($("#cc"),true);main.blit($("#cd"),false)}
+demos.forEach(e=>{if(vis.has(e)){e.scr.draw(S[e.dataset.demo],true);e.scr.blit(e,"c"in e.dataset)}});if(msgT&&t>msgT){$("#msg").textContent="";msgT=0}}
+requestAnimationFrame(loop);
+</script></body></html>

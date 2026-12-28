@@ -1,0 +1,50 @@
+{
+  "cherrier_rally2_wheel_gravel": {
+    "name": "cherrier_rally2_wheel_gravel",
+    "mapTo": "cherrier_rally2_wheel_gravel",
+    "class": "Material",
+    "persistentId": "4cf6379c-162a-5541-a216-8514877ccb79",
+    "Stages": [
+      {
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "pixelSpecular": true,
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_wheel_gravel_b.color.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_wheel_gravel_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_wheel_gravel_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "cherrier_rally2_wheel_tarmac": {
+    "name": "cherrier_rally2_wheel_tarmac",
+    "mapTo": "cherrier_rally2_wheel_tarmac",
+    "class": "Material",
+    "persistentId": "f10474cb-81dd-5331-9fb1-103319d8e5e2",
+    "Stages": [
+      {
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "pixelSpecular": true,
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_wheel_tarmac_b.color.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_wheel_tarmac_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_wheel_tarmac_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  }
+}

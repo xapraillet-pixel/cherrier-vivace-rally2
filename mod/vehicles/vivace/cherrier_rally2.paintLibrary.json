@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "paints": {
+  "cherrier_rally2_green": {
+   "name": "Works Green",
+   "baseColor": [
+    0.38,
+    0.58,
+    0.07,
+    1.2
+   ],
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.05,
+   "metallic": 0.8,
+   "roughness": 0.65
+  },
+  "cherrier_rally2_black": {
+   "name": "Works Black",
+   "baseColor": [
+    0.0588,
+    0.0627,
+    0.0706,
+    1.2
+   ],
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "metallic": 0,
+   "roughness": 0.35
+  },
+  "cherrier_rally2_white": {
+   "name": "Works White",
+   "baseColor": [
+    0.9333,
+    0.9412,
+    0.9373,
+    1.2
+   ],
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "metallic": 0,
+   "roughness": 0.35
+  },
+  "cherrier_rally2_blue": {
+   "name": "Works Blue",
+   "baseColor": [
+    0.0706,
+    0.3294,
+    0.7451,
+    1.2
+   ],
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "metallic": 0,
+   "roughness": 0.35
+  },
+  "cherrier_rally2_red": {
+   "name": "Works Red",
+   "baseColor": [
+    0.7686,
+    0.0863,
+    0.0941,
+    1.2
+   ],
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "metallic": 0,
+   "roughness": 0.35
+  },
+  "cherrier_rally2_orange": {
+   "name": "Works Orange",
+   "baseColor": [
+    0.9412,
+    0.3765,
+    0.0549,
+    1.2
+   ],
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "metallic": 0,
+   "roughness": 0.35
+  },
+  "cherrier_rally2_navy": {
+   "name": "Works Navy",
+   "baseColor": [
+    0.0549,
+    0.0941,
+    0.2039,
+    1.2
+   ],
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "metallic": 0,
+   "roughness": 0.35
+  }
+ },
+ "multiPaintSetups": {
+  "cherrier_rally2_works_green": {
+   "name": "Rally2 Works Green",
+   "class": "factory",
+   "paint1": "cherrier_rally2_green",
+   "paint2": "cherrier_rally2_black",
+   "paint3": "cherrier_rally2_white"
+  },
+  "cherrier_rally2_works_white": {
+   "name": "Rally2 Works White",
+   "class": "factory",
+   "paint1": "cherrier_rally2_white",
+   "paint2": "cherrier_rally2_black",
+   "paint3": "cherrier_rally2_green"
+  },
+  "cherrier_rally2_works_blue": {
+   "name": "Rally2 Works Blue",
+   "class": "factory",
+   "paint1": "cherrier_rally2_blue",
+   "paint2": "cherrier_rally2_navy",
+   "paint3": "cherrier_rally2_white"
+  },
+  "cherrier_rally2_works_red": {
+   "name": "Rally2 Works Red",
+   "class": "factory",
+   "paint1": "cherrier_rally2_red",
+   "paint2": "cherrier_rally2_black",
+   "paint3": "cherrier_rally2_white"
+  },
+  "cherrier_rally2_works_orange": {
+   "name": "Rally2 Works Orange",
+   "class": "factory",
+   "paint1": "cherrier_rally2_orange",
+   "paint2": "cherrier_rally2_black",
+   "paint3": "cherrier_rally2_white"
+  }
+ },
+ "paintCollections": {
+  "cherrier_rally2_works": {
+   "name": "Rally2 Works",
+   "class": "factory",
+   "paints": [
+    "cherrier_rally2_green",
+    "cherrier_rally2_black",
+    "cherrier_rally2_white",
+    "cherrier_rally2_blue",
+    "cherrier_rally2_red",
+    "cherrier_rally2_orange",
+    "cherrier_rally2_navy"
+   ],
+   "multiPaintSetups": [
+    "cherrier_rally2_works_green",
+    "cherrier_rally2_works_white",
+    "cherrier_rally2_works_blue",
+    "cherrier_rally2_works_red",
+    "cherrier_rally2_works_orange"
+   ]
+  }
+ }
+}

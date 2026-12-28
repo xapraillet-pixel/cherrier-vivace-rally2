@@ -1,0 +1,79 @@
+{
+ "vivace.skin.cherrier_rally2_works": {
+  "name": "vivace.skin.cherrier_rally2_works",
+  "mapTo": "vivace.skin.cherrier_rally2_works",
+  "class": "Material",
+  "Stages": [
+   {
+    "ambientOcclusionMap": "/vehicles/vivace/vivace_main_ao.data.png",
+    "baseColorMap": "/vehicles/vivace/vivace_main_b.color.png",
+    "metallicFactor": 1,
+    "metallicMap": "/vehicles/vivace/vivace_main_m.data.png",
+    "normalMap": "vehicles/vivace/vivace_main_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/vivace_main_r.data.png"
+   },
+   {
+    "ambientOcclusionMap": "/vehicles/vivace/vivace_main_ao.data.png",
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_works_b.color.png",
+    "clearCoatFactor": 1,
+    "clearCoatMap": "/vehicles/vivace/vivace_main_cc.data.png",
+    "colorPaletteMap": "/vehicles/vivace/cherrier_rally2_works_p.color.png",
+    "colorPaletteMapUseUV": 1,
+    "detailNormalMap": "/vehicles/common/orange_peel_n.normal.png",
+    "detailNormalMapStrength": 0.150000006,
+    "detailScale": [
+     128,
+     64
+    ],
+    "diffuseMapUseUV": 1,
+    "instanceDiffuse": true,
+    "metallicFactor": 1,
+    "normalDetailMapUseUV": 1,
+    "normalMap": "/vehicles/vivace/vivace_main_nm.normal.png",
+    "opacityMap": "/vehicles/vivace/vivace_main_c.data.png"
+   },
+   {
+    "ambientOcclusionMap": "/vehicles/vivace/vivace_main_ao.data.png",
+    "baseColorFactor": [
+     0.012,
+     0.012,
+     0.013,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.38,
+    "normalMap": "/vehicles/vivace/vivace_main_nm.normal.png",
+    "opacityMap": "/vehicles/vivace/cherrier_rally2_works_trim_o.data.png"
+   },
+   {}
+  ],
+  "activeLayers": 3,
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "version": 1.5
+ },
+ "branded_sunstrip.skin_sunstrip.cherrier_rally2_works": {
+  "name": "branded_sunstrip.skin_sunstrip.cherrier_rally2_works",
+  "mapTo": "branded_sunstrip.skin_sunstrip.cherrier_rally2_works",
+  "class": "Material",
+  "Stages": [
+   {
+    "clearCoatFactor": 1,
+    "clearCoatRoughnessFactor": 0.2,
+    "roughnessFactor": 0.4,
+    "colorPaletteMap": "/vehicles/vivace/cherrier_rally2_works_sunstrip_p.color.png",
+    "instanceDiffuse": true
+   },
+   {},
+   {},
+   {}
+  ],
+  "activeLayers": 1,
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "version": 1.5,
+  "doubleSided": true
+ }
+}

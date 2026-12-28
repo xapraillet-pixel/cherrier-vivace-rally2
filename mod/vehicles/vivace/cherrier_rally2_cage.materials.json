@@ -1,0 +1,26 @@
+{
+  "cherrier_rally2_cage": {
+    "name": "cherrier_rally2_cage",
+    "mapTo": "cherrier_rally2_cage",
+    "class": "Material",
+    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c311",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_cage_b.color.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_cage_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_cage_r.data.png",
+        "metallicMap": "/vehicles/vivace/cherrier_rally2_cage_m.data.png",
+        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_cage_ao.data.png",
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "pixelSpecular": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "translucentBlendOp": "None",
+    "version": 1.5
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "devicetype": "keyboard",
+  "guid": "{6F1D2B61-D5A0-11CF-BFC7-444553540000}",
+  "name": "Keyboard",
+  "version": 1,
+  "vidpid": "6F1D2B61",
+  "bindings": [
+    {
+      "control": "alt t",
+      "action": "cherrier_r2_whistle"
+    },
+    {
+      "control": "alt v",
+      "action": "cherrier_r2_volume"
+    },
+    {
+      "control": "alt h",
+      "action": "cherrier_r2_exhaust"
+    },
+    {
+      "control": "alt e",
+      "action": "cherrier_r2_tone"
+    },
+    {
+      "control": "alt j",
+      "action": "cherrier_r2_als"
+    },
+    {
+      "control": "alt r",
+      "action": "cherrier_r2_wet"
+    },
+    {
+      "control": "alt b",
+      "action": "cherrier_r2_bias_front"
+    },
+    {
+      "control": "alt y",
+      "action": "cherrier_r2_bias_rear"
+    }
+  ]
+}

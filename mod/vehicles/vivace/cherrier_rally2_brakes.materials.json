@@ -1,0 +1,87 @@
+{
+  "cherrier_rally2_brakes": {
+    "name": "cherrier_rally2_brakes",
+    "mapTo": "cherrier_rally2_brakes",
+    "class": "Material",
+    "persistentId": "8734fcab-cd45-5969-9af9-f8b1cc28848f",
+    "Stages": [
+      {
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "pixelSpecular": true,
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_brakes_b.color.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_brakes_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_brakes_r.data.png",
+        "metallicMap": "/vehicles/vivace/cherrier_rally2_brakes_m.data.png",
+        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_brakes_ao.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "cherrier_rally2_brake_disc": {
+    "name": "cherrier_rally2_brake_disc",
+    "mapTo": "cherrier_rally2_brake_disc",
+    "class": "Material",
+    "persistentId": "16691da3-ddf5-52ae-a6af-c0d77e9751e5",
+    "Stages": [
+      {
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "pixelSpecular": true,
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_brakes_b.color.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_brakes_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_brakes_r.data.png",
+        "metallicMap": "/vehicles/vivace/cherrier_rally2_brakes_m.data.png",
+        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_brakes_ao.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  },
+  "cherrier_rally2_brake_disc_glow": {
+    "name": "cherrier_rally2_brake_disc_glow",
+    "mapTo": "cherrier_rally2_brake_disc_glow",
+    "class": "Material",
+    "persistentId": "3844a12a-a155-5d55-88c3-c03f5efa7727",
+    "Stages": [
+      {
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "pixelSpecular": true,
+        "baseColorMap": "/vehicles/vivace/cherrier_rally2_brakes_b.color.png",
+        "normalMap": "/vehicles/vivace/cherrier_rally2_brakes_nm.normal.png",
+        "roughnessMap": "/vehicles/vivace/cherrier_rally2_brakes_r.data.png",
+        "metallicMap": "/vehicles/vivace/cherrier_rally2_brakes_m.data.png",
+        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_brakes_ao.data.png",
+        "emissiveFactor": [
+          1,
+          0.32,
+          0.06
+        ],
+        "emissiveIntensityNits": 3000,
+        "emissiveMap": "/vehicles/vivace/cherrier_rally2_brakes_g.color.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "translucentBlendOp": "None",
+    "version": 1.5
+  }
+}
