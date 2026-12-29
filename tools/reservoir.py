@@ -2,7 +2,8 @@
 # Reglement : FIA annexe J, art. 261 (2025, publie le 18/12/2024), 401-a1 : caisson etanche fixe au plancher (paroi 10 mm), ecran acier 1,2 mm entre reservoir et habitacle, ensemble de 600 mm de haut au plus,
 #   deux raccords rapides DANS la voiture, trappe etanche pour lire la date de validite, un ou deux reniflards. Art. 253-14 : FT3-1999, FT3.5-1999 ou FT5-1999.
 # Forme d'apres References/skoda_coffre_roue_secours.jpg et skoda_sieges.jpg : tole grise nervuree derriere les baquets, support rouge et raccords a bouchon jaune cote gauche. Cotes supposees.
-# Budget ecrit avant : 1 500 triangles, une planche 2 048, aucun point ni poutre de plus. La coque du dessous (cherrier_rally2_underbody_tank) reste.
+# Repris le 29/12/2026 (le pilote d'essai : reglement incomplet, piece mal finie) : caisson aramide visible autour de l'ecran, sangles acier, platine de pompes, depart et retour aviation vers le tunnel, filtre, reniflard qui sort de la coque.
+# Budget ecrit avant : 2 300 triangles (1 500 avant la reprise), une planche 2 048, aucun point ni poutre de plus. La coque du dessous (cherrier_rally2_underbody_tank) reste.
 import os, sys, json, copy, uuid, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 I = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, I); import ext_export as X, jb
@@ -32,7 +33,7 @@ for s, v0 in zip((1, -1), CV):
     for a, b in zip(q, q[1:] + q[:1]): tri([(s*lar(z), y, z) for y, z in (a, b, c)], [uv(*a), uv(*b), uv(*c)], [uni((s, 0, .13))]*3)
     a = [(s*XB, Y0 - .016, SOL + .0015), (s*(XB + .016), Y0 - .016, SOL + .0015), (s*(XB + .016), Y3 - .042, SOL + .0015), (s*XB, Y3 - .042, SOL + .0015)]; quad(a, [(U0 + (p[1] - .5)*PX, v0 + 172 + (abs(p[0]) - XB)*PX) for p in a], (0, 0, 1))      # rebord visse au plancher
 # ---------------------------------------------------------------- pastilles de matiere : (x, y, largeur, hauteur) sur la planche
-P = {'rouge': (1240, 1290, 300, 180), 'jaune': (1560, 1290, 220, 120), 'bleu': (1800, 1290, 220, 120), 'inox': (1560, 1430, 220, 120), 'noir': (1800, 1430, 220, 120), 'tresse': (1240, 1570, 780, 60), 'couvercle': (1240, 1650, 330, 210), 'plaque': (1590, 1650, 430, 250), 'bouchon': (1240, 1870, 160, 160), 'caout': (1420, 1920, 150, 100)}
+P = {'rouge': (1240, 1290, 300, 180), 'jaune': (1560, 1290, 220, 120), 'bleu': (1800, 1290, 220, 120), 'inox': (1560, 1430, 220, 120), 'noir': (1800, 1430, 220, 120), 'tresse': (1240, 1570, 780, 60), 'couvercle': (1240, 1650, 330, 210), 'plaque': (1590, 1650, 430, 250), 'bouchon': (1240, 1870, 160, 160), 'caout': (1420, 1920, 150, 100), 'aramide': (20, 1740, 700, 130), 'sangle': (20, 1890, 700, 60), 'platine': (740, 1740, 290, 290), 'rougeano': (1050, 1740, 150, 60), 'fil': (1050, 1820, 150, 60)}
 def dans(k, a, b): x, y, w, h = P[k]; return (x + 6 + a*(w - 12), y + 6 + b*(h - 12))
 def tour(o, L, n, m, dessus=None, axe=(0, 0, 1)):                                          # L : (hauteur, rayon, matiere de la bande qui suit)
     axe = uni(axe); e = uni(np.cross(axe, (1, 0, 0) if abs(axe[0]) < .8 else (0, 1, 0))); g = np.cross(axe, e); o = np.asarray(o, float); an = np.arange(n + 1)*2*np.pi/n; c = np.cos(an)[:, None]*e + np.sin(an)[:, None]*g
@@ -68,7 +69,29 @@ def pose(k, x, y, w, h, e=.003):                                                
 pose('couvercle', -.030, 1.012, .118, .075, .005); pose('plaque', -.270, 1.012, .118, .0686, .0012)
 tour((-.400, YR, HAUT), [(.0005, .020, 'noir'), (.006, .020, 'inox'), (.0065, .013, 'inox'), (.030, .013, 'bleu'), (.036, .010, 'bleu')], 12, 'bleu', 'inox')
 tuyau([(-.400, YR, HAUT + .034), (-.400, YR, HAUT + .075), (-.440, YR, HAUT + .100), (-.500, YR, HAUT + .098), (-.560, YR, HAUT + .100), (-.612, YR, HAUT + .104)], .0085, 'tresse')
-P3, N3, UV = [np.array(a) for a in T]; g = np.linalg.norm(np.cross(P3[:, 1] - P3[:, 0], P3[:, 2] - P3[:, 0]), axis=1) > 1e-9; P3, N3, UV = P3[g], N3[g], UV[g]; print('reservoir : %d triangles / 1 500' % len(P3)); assert len(P3) <= 1500
+tour((-.598, YR, HAUT + .1035), [(0, .0165, 'inox'), (.004, .0165, 'inox'), (.0045, .0135, 'bleu'), (.014, .0135, 'bleu')], 6, 'bleu', axe=(-1, 0, 0))      # passe-cloison : le reniflard sort dans le passage de roue
+# ---------------------------------------------------------------- caisson etanche en aramide autour de l'ecran : parois de 10 mm, devant jusqu'au bas de la marche
+ZC = HAUT - .032; YC, XC = Y0 - .0265, XB + .0175
+def lame(a, b, z0a, z0b, ep, n):                                                          # paroi : dehors et chant du dessus ; dedans, seulement ce que l'on voit au-dessus du rebord
+    a, b, n = np.array(a, float), np.array(b, float), np.array(n, float); L = np.linalg.norm(b - a); p = lambda q, z, d=0: (q[0] + n[0]*d, q[1] + n[1]*d, z); h = lambda z: min((ZC - z)/.13, 1)
+    quad([p(a, z0a, ep), p(b, z0b, ep), p(b, ZC, ep), p(a, ZC, ep)], [dans('aramide', 0, h(z0a)), dans('aramide', min(L/.7, 1), h(z0b)), dans('aramide', min(L/.7, 1), 0), dans('aramide', 0, 0)], (*n, 0)); quad([p(a, ZC), p(b, ZC), p(b, ZC, ep), p(a, ZC, ep)], [dans('aramide', t, v) for t, v in ((0, 0), (min(L/.7, 1), 0), (min(L/.7, 1), .08), (0, .08))], (0, 0, 1)); quad([p(a, SOL + .002), p(b, SOL + .002), p(b, ZC), p(a, ZC)], [dans('aramide', 0, h(SOL)), dans('aramide', min(L/.7, 1), h(SOL)), dans('aramide', min(L/.7, 1), 0), dans('aramide', 0, 0)], (*-n, 0))
+for s in (1, -1): lame((s*XC, YC - .010), (s*XC, .975), SOL - .004, SOL + .001, .010, (s, 0))
+for a, b, za, zb in ((-XC, -.115, .357, .357), (-.115, -.062, .357, .421), (-.062, .062, .421, .421), (.062, .115, .421, .357), (.115, XC, .357, .357)): lame((a, YC), (b, YC), za, zb, .010, (0, -1))
+# ---------------------------------------------------------------- deux sangles acier qui tiennent l'ensemble au plancher, tendeur a l'avant
+for x in (-.185, .185):
+    l = [0] + list(np.cumsum(np.linalg.norm(np.diff(PROF[1:6], axis=0), axis=1))); q = [(y + n[0]*.0022, z + n[1]*.0022, n) for (y, z), n in zip(PROF[1:6], nor[1:6])]
+    for i in range(4): (ya, za, na), (yb, zb, nb) = q[i], q[i+1]; quad([(x - .019, ya, za), (x + .019, ya, za), (x + .019, yb, zb), (x - .019, yb, zb)], [dans('sangle', l[i]/l[4], 0), dans('sangle', l[i]/l[4], 1), dans('sangle', l[i+1]/l[4], 1), dans('sangle', l[i+1]/l[4], 0)], [(0, *na)]*2 + [(0, *nb)]*2)
+    for e in (-1, 1): quad([(x + e*.019, q[2][0], q[2][1]), (x + e*.019, q[3][0], q[3][1]), (x + e*.019, q[3][0], HAUT), (x + e*.019, q[2][0], HAUT)], [dans('sangle', *t) for t in ((.1, .02), (.9, .02), (.9, .04), (.1, .04))], (e, 0, 0))
+    boite((x, Y1 + .040, HAUT + .0075), (.030, .046, .011), 'inox', ((2, -1),)); tour((x, Y1 + .040, HAUT + .013), [(0, .0075, 'inox'), (.007, .0075, 'inox')], 6, 'inox')
+# ---------------------------------------------------------------- platine des pompes (trappe etanche a 12 vis), depart, retour, prise electrique
+PX_, PY_ = -.004, .800; tour((PX_, PY_, HAUT), [(.0004, .068, 'inox'), (.0065, .068, 'inox'), (.0075, .066, 'inox')], 24, 'inox', 'platine'); zp = HAUT + .0075
+for x, c in ((-.024, 'bleu'), (.024, 'rougeano')):                                        # raccord coude sur la platine, durite aviation, passe-cloison dans le tunnel
+    y = PY_ - .030; tour((x, y, zp), [(0, .0115, c), (.009, .0115, c), (.010, .0085, 'inox'), (.020, .0085, 'inox')], 6, 'inox'); f = x < 0; fy = (.640, .705)
+    tuyau([(x, y, zp + .018), (x, y - .012, zp + .026), (x, y - .035, zp + .022), (x, fy[1] + .020 if f else .700, HAUT + .0215)] + ([(x, fy[1], HAUT + .0215)] if f else []), .0062, 'tresse', 6)
+    if f: tour((x, fy[1] + .010, HAUT + .0215), [(0, .0095, c), (.012, .0095, c), (.013, .0175, 'inox'), (.062, .0175, 'inox'), (.063, .0095, c), (.077, .0095, c)], 12, c, axe=(0, -1, 0)); boite((x, .668, HAUT + .004), (.012, .016, .008), 'noir', ((2, -1),))
+    tuyau([(x, fy[0] if f else .700, HAUT + .0215), (x, .590, HAUT + .018), (x, .545, HAUT + .014), (x, .512, HAUT + .004), (x, .484, HAUT - .022), (x, .468, HAUT - .055), (x, .462, .424)], .0062, 'tresse', 6); tour((x, .462, .4185), [(0, .014, 'inox'), (.004, .014, 'inox'), (.005, .0105, c), (.018, .0105, c)], 6, c)
+tour((-.004, PY_ + .034, zp), [(0, .014, 'noir'), (.016, .014, 'noir'), (.018, .010, 'noir')], 8, 'noir'); tuyau([(-.004, PY_ + .034, zp + .016), (-.004, PY_ + .040, zp + .032), (-.004, PY_ + .070, zp + .030), (-.060, .930, HAUT + .008), (-.100, .962, HAUT + .006), (-.140, .985, HAUT + .006), (-.170, 1.030, HAUT + .007), (-.180, 1.052, HAUT + .004)], .0042, 'fil', 5)
+P3, N3, UV = [np.array(a) for a in T]; g = np.linalg.norm(np.cross(P3[:, 1] - P3[:, 0], P3[:, 2] - P3[:, 0]), axis=1) > 1e-9; P3, N3, UV = P3[g], N3[g], UV[g]; print('reservoir : %d triangles / 2 300' % len(P3)); assert len(P3) <= 2300
 
 # ================================================================ planche : couleur, rugosite, metal et relief dessines ensemble
 rng = np.random.default_rng(4); Yg, Xg = np.mgrid[0:S, 0:S].astype(np.float32); H = np.zeros((S, S), np.float32); COL = np.zeros((S, S, 3), np.float32) + .1; RU = np.full((S, S), .5, np.float32); ME = np.zeros((S, S), np.float32)      # H en pixels
@@ -87,7 +110,7 @@ def vis(x, y, r=8.5, creux=True):                                               
 peint = zone(0, 0, S, 1262) | zone(0, 1262, 1215, 1720)
 COL[peint] = np.array((.335, .345, .355))*(1 + .035*B1[peint] + .012*B2[peint])[:, None]; RU[peint] = np.clip(.47 + .05*B1[peint] + .02*B2[peint], .3, .8); H[peint] += .10*B2[peint]
 yt = V0 + long[3]; yb = V0 + long[4]; ux = lambda x: U0 + (.55 + x)*PX; vy = lambda y: yt + (y - PROF[3][0])*PX
-for x in (-.43, -.29, -.15, .005, .15, .29, .43): d = rr(ux(x) - 15, yt + 12, ux(x) + 15, vy(.960), 15); H += 6*np.clip(-d/11, 0, 1)**.7*(d < 0); o = (d > 0) & (d < 12); COL[o] *= (.86 + .14*d[o]/12)[:, None]      # nervures embouties
+for x in (-.43, -.29, -.115, .115, .29, .43): d = rr(ux(x) - 15, yt + 12, ux(x) + 15, vy(.960), 15); H += 6*np.clip(-d/11, 0, 1)**.7*(d < 0); o = (d > 0) & (d < 12); COL[o] *= (.86 + .14*d[o]/12)[:, None]      # nervures embouties
 for x in np.linspace(-.49, .49, 9): vis(ux(x), V0 + .008*PX)
 for x in np.linspace(-.48, .48, 9): vis(ux(x), V0 + long[-1] - .012*PX, 7)
 for x in (-.485, .485): [vis(ux(x), vy(y), 7) for y in (.60, .76, .92, 1.04)]
@@ -106,6 +129,10 @@ past('rouge', (.42, .022, .020), .36, .55); x, y, w, h, m = past('jaune', (.62, 
 past('bleu', (.018, .085, .33), .30, .85); x, y, w, h, m = past('inox', (.50, .50, .50), .30, .95); H[m] += .5*np.sin(Yg[m]*1.4)
 past('noir', (.02, .02, .021), .55, 0); past('caout', (.022, .022, .023), .8, 0)
 x, y, w, h, m = past('tresse', (.30, .30, .31), .42, .85); q = np.sin((Xg + Yg)*2*np.pi/9)*np.sin((Xg - Yg)*2*np.pi/9); H[m] += 1.6*q[m]; COL[m] *= (.72 + .28*q[m])[:, None]
+past('rougeano', (.36, .016, .016), .30, .85); past('fil', (.018, .018, .019), .62, 0)
+x, y, w, h, m = past('aramide', (.30, .19, .028), .46, 0, .06); u_, v_ = (Xg - x)//7, (Yg - y)//7; ch = ((u_ + v_) % 4 < 2) & m; COL[ch] = (.028, .028, .030); H[m] += .9*np.where(ch, np.sin((Xg % 7)/7*np.pi), np.sin((Yg % 7)/7*np.pi))[m]; COL[m & (Yg < y + 13)] = (.03, .03, .031)      # serge aramide et carbone, chant noir
+x, y, w, h, m = past('sangle', (.40, .40, .41), .36, .92, .03); k = m & ((Yg < y + 9) | (Yg > y + h - 9)); H[k] -= 1.5; COL[k] *= .6
+x, y, w, h, m = past('platine', (.44, .445, .45), .32, .92, .03); cx, cy = x + w/2, y + h/2; d = np.hypot(Xg - cx, Yg - cy); H += m*(marche(d - 86, 4)*2.5 - np.exp(-((d - 100)/3)**2)*1.5); COL[m & (abs(d - 100) < 4)] *= .55; [vis(cx + 118*np.cos(a), cy + 118*np.sin(a), 6.5) for a in np.arange(12)*np.pi/6 + .26]
 x, y, w, h, m = past('bouchon', (.62, .40, .012), .55, 0); d = np.hypot(Xg - x - w/2, Yg - y - h/2); H += (marche(d - 52, 4)*3 - marche(d - 44, 4)*3)*m
 x, y, w, h, m = past('couvercle', (.40, .405, .41), .34, .9, .03); d = rr(x + 4, y + 4, x + w - 4, y + h - 4, 24); H += m*(marche(d, 6)*2 + marche(d + 34, 5)*2.5)
 for a in np.linspace(24, w - 24, 5): [vis(x + a, y + b, 7) for b in (20, h - 20)]
@@ -115,7 +142,7 @@ F = lambda t, b=1: ImageFont.truetype('arialbd.ttf' if b else 'arial.ttf', t); p
 for i, (a, b) in enumerate((('STANDARD', 'FT3-1999'), ('CAPACITY', '82.5 L'), ('MADE', '03.2026'), ('VALID UNTIL', '03.2031'))): dp.text((36, 180 + i*132), a, font=F(66, 0), fill=(30, 30, 32)); dp.text((620, 164 + i*132), b, font=F(96), fill=(18, 18, 20))
 dp.text((w*3 - 36, 48), 'RACEWARE', font=F(64), fill=(245, 245, 242), anchor='ra'); q = (np.asarray(pl.resize((w, h), 1), np.float32)[:, ::-1]/255)**2.2      # lue depuis le coffre : x+ est a gauche
 COL[y:y+h, x:x+w] = q*(1 + .03*B1[y:y+h, x:x+w, None])
-for t, xx, yy, tl, c in (('NO SMOKING - FUEL', ux(-.36), V0 + (long[1] + long[2])/2 - 30, 44, (.62, .40, .012)),):      # marquages au pochoir
+for t, xx, yy, tl, c in (('NO SMOKING - FUEL', ux(-.36), vy(.580), 44, (.62, .40, .012)),):      # marquages au pochoir
     im = Image.new('L', (S, S), 0); ImageDraw.Draw(im).text((xx, yy), t, font=F(tl), fill=255); a = np.asarray(im, np.float32)[..., None]/255*(.72 + .28*(B2 > -.6))[..., None]; COL[:] = COL*(1 - a) + np.array(c)*a
 def fl(a, r):                                                                              # flou carre
     for x in (0, 1): c = np.cumsum(np.pad(a, [(r + 1, r) if x == k else (0, 0) for k in (0, 1)], 'edge').astype(np.float64), axis=x); a = (np.take(c, range(2*r + 1, c.shape[x]), x) - np.take(c, range(0, c.shape[x] - 2*r - 1), x))/(2*r + 1)
@@ -131,7 +158,7 @@ X.dae({N: {N: [P3, N3, UV, UV]}}, OUT + N + '.dae'); np.savez('D:/rallye2_ext/re
 Rg = np.array([(.536, .250, .53), (.562, .214, .545), (.755, .214, .535), (.80, .214, .468), (.90, .214, .420), (.985, .214, .400), (1.024, .246, .388)]); e = .010; ys = np.linspace(.546, 1.014, 200); f = lambda k: np.interp(ys, Rg[:, 0], Rg[:, k]); zt = SOL - .008      # coque du dessous, paroi de 10 mm deduite, jusqu'au plancher
 aire = 2*(f(2) - e - (.200 + e))*(zt - f(1) - e) + 2*(.200 - .150)*(zt - .30) + .30*(zt - .357)*(ys < .93); bas = np.trapezoid(aire, ys)*1000 if hasattr(np, 'trapezoid') else np.trapz(aire, ys)*1000; haut = 2*(XH - e - .004)*(Y2 - Y1 - 2*e)*(HAUT - .0012 - e - zt)*1000
 print('volume interieur : %.0f L sous le plancher + %.0f L dans l habitacle = %.0f L, moins 3 %% de mousse = %.1f L (demande 82,5)' % (bas, haut, bas + haut, (bas + haut)*.97)); assert (bas + haut)*.97 >= 82.5
-print('hauteur de l ensemble : %.0f mm (600 au plus)' % ((HAUT - .214)*1000)); ac = 2*XH*(Y3 - Y0) + 2*XB*.10 + 2*.53*.10 + .06; acier = ac*.0012*7850; box = 1.55*.010*350 + 0; masse = acier + box + 4.5 + 1.6; print('masse : ecran acier %.1f kg, caisson 10 mm %.1f, outre et mousse 4.5, raccords 1.6 = %.1f kg (densites supposees)' % (acier, box, masse))
+print('hauteur de l ensemble : %.0f mm (600 au plus)' % ((HAUT - .214)*1000)); ac = 2*XH*(Y3 - Y0) + 2*XB*.10 + 2*.53*.10 + .06; acier = ac*.0012*7850; box = 1.55*.010*350 + 0; masse = acier + box + 4.5 + 1.6; masse += .9; print('masse : ecran acier %.1f kg, caisson 10 mm %.1f, outre et mousse 4.5, raccords 1.6 = %.1f kg (densites supposees)' % (acier, box, masse))
 V = R + '/3D/montage_ext/vivace_rally2_underbody.jbeam'; d = copy.deepcopy(jb.parse(open(V, encoding='utf8').read())['vivace_fueltank_works_rally2']); [d.pop(k, None) for k in ('_off', '_file')]; d['information'] = {'authors': 'Raceware (from BeamNG parts)', 'name': 'Rally2 FT3 Fuel Cell (Cockpit Box, 82.5 L)', 'value': 6900}
 d['flexbodies'].append([N, ['vivace_body']]); [q.__setitem__('nodeWeight', round(masse/9, 2)) for q in d['nodes'] if isinstance(q, dict) and 'nodeWeight' in q]
 c = copy.deepcopy(jb.parse(open(R + '/Mod/cherrier_rally2/vehicles/vivace/vivace_rally2_cockpit.jbeam', encoding='utf8').read())['cherrier_rally2_tools']); [c.pop(k, None) for k in ('_off', '_file')]; c['flexbodies'] = [q for q in c['flexbodies'] if 'jack' not in q[0]]; c['nodes'] = [q for q in c['nodes'] if not (isinstance(q, list) and q[0] == 'cr2tj')]; c['beams'] = [q for q in c['beams'] if not (isinstance(q, list) and 'cr2tj' in q)]; i = next(i for i, q in enumerate(c['nodes']) if q == {'nodeWeight': 3.5} or q == {'nodeWeight': 3.50}); c['nodes'].pop(i); c['information']['name'] = 'Rally2 Boot Tools (on Fuel Cell Cover)'

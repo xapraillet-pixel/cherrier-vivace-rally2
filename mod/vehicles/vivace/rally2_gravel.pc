@@ -27,7 +27,7 @@
   "$trackoffset_F": 0,
   "$trackoffset_R": 0,
   "$fuel": 35,
-  "$r2_screen": 3
+  "$r2_screen": 0
  },
  "format": 2,
  "model": "vivace",
@@ -58,7 +58,7 @@
   "race_seat_FL": "cherrier_rally2_race_seat",
   "race_seat_FR": "cherrier_rally2_race_seat",
   "skin_interior": "cherrier_rally2_skin_interior",
-  "soundscape_horn": "soundscape_horn_7",
+  "soundscape_horn": "soundscape_horn_9",
   "tire_F_15x7": "tire_F_205_65_15_rally",
   "tire_R_15x7": "tire_R_205_65_15_rally",
   "vivace_skidplate_rally_F": "vivace_underguard_F_rally2_gravel",
@@ -82,8 +82,8 @@
   "vivace_dash": "vivace_dash_works_rally2",
   "vivace_differential_F": "vivace_differential_F_race",
   "vivace_differential_R": "vivace_differential_R_race",
-  "vivace_door_FL": "vivace_door_FL",
-  "vivace_door_FR": "vivace_door_FR",
+  "vivace_door_FL": "vivace_door_FL_works_rally2",
+  "vivace_door_FR": "vivace_door_FR_works_rally2",
   "vivace_door_RL": "vivace_door_RL_works_rally2",
   "vivace_door_RR": "vivace_door_RR_works_rally2",
   "vivace_doorglass_FL": "vivace_doorglass_FL_works_rally2",
@@ -119,7 +119,7 @@
   "vivace_handbrake_race": "vivace_handbrake_race_rally2",
   "vivace_headlight_L": "vivace_headlight_L",
   "vivace_headlight_R": "vivace_headlight_R",
-  "vivace_hood": "vivace_hood_works_rally2_night",
+  "vivace_hood": "vivace_hood_works_rally2",
   "vivace_intake_i4_1.6_petrol": "vivace_turbo_i4_1.6_petrol_rally2",
   "vivace_intercarpet_trunk": "",
   "vivace_licenseplate_F_sport": "",
@@ -154,7 +154,6 @@
   "vivace_roofrack": "vivace_roofrack",
   "vivace_seat_FL": "vivace_race_seat_FL_rally2",
   "vivace_seat_FR": "vivace_race_seat_FR_rally2",
-  "vivace_seats_R": "vivace_rollcage_works_rally2",
   "vivace_shifter_race": "vivace_shifter_race_rally2",
   "vivace_shiftknob_sq": "vivace_shiftknob_sq_b",
   "vivace_shiftknob_sq_b_padding": "vivace_shiftknob_sq_b_padding",
@@ -183,9 +182,11 @@
   "vivace_trunk_load": "vivace_spare_rally2_gravel",
   "vivace_grille_wide": "vivace_grille_wide_works_rally2_grey",
   "cherrier_rally2_tools": "cherrier_rally2_tools_on_cell",
-  "vivace_rallylights": "vivace_rallylights_works_rally2",
-  "cherrier_rally2_corner_lights": "cherrier_rally2_corner_lights_works",
+  "vivace_rallylights": "",
+  "cherrier_rally2_corner_lights": "",
   "cherrier_rally2_brake_scoops": "cherrier_rally2_brake_scoops_works",
-  "cherrier_rally2_cabin_kit": "cherrier_rally2_cabin_kit"
+  "cherrier_rally2_cabin_kit": "cherrier_rally2_cabin_kit",
+  "vivace_rollcage": "vivace_rollcage_works_rally2",
+  "cherrier_rally2_stands": ""
  }
 }

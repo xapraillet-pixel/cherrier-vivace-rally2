@@ -1,0 +1,17 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "cherrier_r2_tailgate_latch_L": {
+      "order": 26.0,
+      "onDown": "controller.getControllerSafe('tailgateLatchCouplerL').toggleGroup()",
+      "title": "Left tailgate latch",
+      "desc": "Opens or closes the left tailgate latch. The tailgate opens once both are released"
+    },
+    "cherrier_r2_tailgate_latch_R": {
+      "order": 27.0,
+      "onDown": "controller.getControllerSafe('tailgateLatchCouplerR').toggleGroup()",
+      "title": "Right tailgate latch",
+      "desc": "Opens or closes the right tailgate latch. The tailgate opens once both are released"
+    }
+  }
+}

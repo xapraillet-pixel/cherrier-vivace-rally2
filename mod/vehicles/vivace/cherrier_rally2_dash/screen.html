@@ -89,8 +89,8 @@ function setupCentre(d) {
   text("PAGE: BACK TO MAIN", 18, 518, 22, G); foot(d);
 }
 
-// ---- warm-up: the car heats itself at standstill
-const STATE = ["WARM-UP", "START ENGINE", "HANDBRAKE ON", "SELECT NEUTRAL", "WARMING UP", "CAR READY"];
+// ---- warm-up, on the service stands
+const STATE = ["WARM-UP", "START ENGINE", "PUT ON STANDS", "SELECT 1ST GEAR", "WARMING UP", "CAR READY"];
 function heat(x, y, w, h, label, value, target, high, size) {
   const t = temp(value), k = (value - 20) / (target - 20), c = high && value > high ? RED : value >= target - 5 ? GREEN : value > target * .6 ? OR : BLUE; cell(x, y, w, h, label, t0(t), t[1], c, [k, c], size);
   text("TARGET " + t0(temp(target)), x + w - 18, y + 30, 22, D, "right");

@@ -1,48 +1,49 @@
 {
-  "cherrier_rally2_crew": {
-    "name": "cherrier_rally2_crew",
-    "mapTo": "cherrier_rally2_crew",
-    "class": "Material",
-    "persistentId": "3a742f4b-56ac-5af2-a732-4cf330947b23",
-    "Stages": [
-      {
-        "opacityFactor": 0
-      },
-      {},
-      {},
-      {}
-    ],
-    "castShadows": false,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "version": 1.5,
-    "translucent": true,
-    "translucentBlendOp": "PreMulAlpha"
-  },
-  "cherrier_rally2_crew.skin.cherrier_rally2_works": {
-    "name": "cherrier_rally2_crew.skin.cherrier_rally2_works",
-    "mapTo": "cherrier_rally2_crew.skin.cherrier_rally2_works",
-    "class": "Material",
-    "persistentId": "4e49132b-79fc-5db7-85da-e182c8a99492",
-    "Stages": [
-      {
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_works_crew_b.color.png",
-        "opacityMap": "/vehicles/vivace/cherrier_rally2_works_crew_o.data.png",
-        "metallicFactor": 0,
-        "roughnessFactor": 0.38
-      },
-      {},
-      {},
-      {}
-    ],
-    "castShadows": false,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "version": 1.5,
-    "alphaTest": true,
-    "alphaRef": 110,
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "doubleSided": true
-  }
+ "cherrier_rally2_crew": {
+  "name": "cherrier_rally2_crew",
+  "mapTo": "cherrier_rally2_crew",
+  "class": "Material",
+  "persistentId": "3a742f4b-56ac-5af2-a732-4cf330947b23",
+  "Stages": [
+   {
+    "opacityFactor": 0
+   },
+   {},
+   {},
+   {}
+  ],
+  "castShadows": false,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "version": 1.5,
+  "translucent": true,
+  "translucentBlendOp": "PreMulAlpha",
+  "doubleSided": true
+ },
+ "cherrier_rally2_crew.skin.cherrier_rally2_works": {
+  "name": "cherrier_rally2_crew.skin.cherrier_rally2_works",
+  "mapTo": "cherrier_rally2_crew.skin.cherrier_rally2_works",
+  "class": "Material",
+  "persistentId": "4e49132b-79fc-5db7-85da-e182c8a99492",
+  "Stages": [
+   {
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_works_crew_b.color.png",
+    "opacityMap": "/vehicles/vivace/cherrier_rally2_works_crew_o.data.png",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.38
+   },
+   {},
+   {},
+   {}
+  ],
+  "castShadows": false,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "version": 1.5,
+  "alphaTest": true,
+  "alphaRef": 110,
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "doubleSided": true
+ }
 }

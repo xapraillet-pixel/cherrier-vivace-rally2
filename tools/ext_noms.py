@@ -26,7 +26,7 @@ def dessin(haut, bas):
     al = Image.new('L', (W*SS, H*SS), 0); co = Image.new('RGB', al.size, (226, 226, 223)); da, dc = ImageDraw.Draw(al), ImageDraw.Draw(co)
     E = 1.15; ref = ImageFont.truetype('arial.ttf', 1000); cap = -ref.getbbox('H', anchor='ls')[1]/1000; F = ImageFont.truetype('arial.ttf', round((60 - 2*E)/cap*PX*SS)); e_ = round(E*PX*SS)   # Arial = dessin d'Helvetica ; trait epaissi a 1 cm
     larg = lambda t: da.textlength(t, font=F)/PX/SS + 2*E
-    FL, FH, EC = 84, 56, 16; bloc = max(larg(t) for t, _ in (PILOTE, COPILOTE)) + EC + FL; x1 = bloc/2; print('bloc de %.0f mm de large, noms' % bloc, [round(larg(t)) for t, _ in (PILOTE, COPILOTE)])
+    FL, FH, EC = 84, 56, 16; bloc = max(larg(t) for t, _ in (haut, bas)) + EC + FL; x1 = bloc/2; print('bloc de %.0f mm de large, noms' % bloc, [round(larg(t)) for t, _ in (haut, bas)])
     for (t, d), y in ((haut, 130), (bas, 44)):
         a, b = px(x1 - FL - EC - E, y + E); da.text((a, b), t, font=F, fill=255, anchor='rs', stroke_width=e_, stroke_fill=255)
         (a0, b1), (a1, b0) = px(x1 - FL, y + 2), px(x1, y + 2 + FH); da.rounded_rectangle((a0, b0, a1, b1), 2*PX*SS, fill=255); q = DRAP[d]

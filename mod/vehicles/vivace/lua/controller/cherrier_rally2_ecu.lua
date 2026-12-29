@@ -391,9 +391,9 @@ local function updateStarter(dt)
   end
   if starter.cranked then starter.cranked, starter.spread = false, random() end
   if (engine.outputAV1 or 0) > (engine.starterMaxAV or 0) * 1.1 then starter.off = 0 else starter.off = starter.off + dt end
-  local time = cfg.restartTime * (0.9 + 0.2 * starter.spread)
+  local warmth = min(max(((engine.thermals and engine.thermals.engineBlockTemperature or 80) - 20) / 50, 0), 1)
+  local time = (cfg.restartTime + (cfg.coldCrankTime - cfg.restartTime) * 0.6 * (1 - warmth)) * (0.9 + 0.2 * starter.spread) -- a cold engine does not restart at once
   if starter.off > cfg.restartWindow and (electrics.values.airspeed or 0) < 3 then
-    local warmth = min(max(((engine.thermals and engine.thermals.engineBlockTemperature or 80) - 20) / 50, 0), 1)
     time = (cfg.coldCrankTime + (cfg.warmCrankTime - cfg.coldCrankTime) * warmth) * (0.8 + 0.4 * starter.spread)
   end
   engine.starterThrottleKillTime = time

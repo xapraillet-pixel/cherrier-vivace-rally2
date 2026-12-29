@@ -6,22 +6,6 @@
   "vidpid": "6F1D2B61",
   "bindings": [
     {
-      "control": "alt t",
-      "action": "cherrier_r2_whistle"
-    },
-    {
-      "control": "alt v",
-      "action": "cherrier_r2_volume"
-    },
-    {
-      "control": "alt h",
-      "action": "cherrier_r2_exhaust"
-    },
-    {
-      "control": "alt e",
-      "action": "cherrier_r2_tone"
-    },
-    {
       "control": "alt j",
       "action": "cherrier_r2_als"
     },

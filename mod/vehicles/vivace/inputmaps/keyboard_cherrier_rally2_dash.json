@@ -5,7 +5,21 @@
   "version": 1,
   "vidpid": "6F1D2B61",
   "bindings": [
-    {"control": "alt g", "action": "cherrier_r2_screen"},
-    {"control": "alt k", "action": "cherrier_r2_launch"}
+    {
+      "control": "alt g",
+      "action": "cherrier_r2_screen"
+    },
+    {
+      "control": "alt k",
+      "action": "cherrier_r2_launch"
+    },
+    {
+      "control": "alt c",
+      "action": "cherrier_r2_maplight"
+    },
+    {
+      "control": "alt x",
+      "action": "cherrier_r2_stands"
+    }
   ]
 }

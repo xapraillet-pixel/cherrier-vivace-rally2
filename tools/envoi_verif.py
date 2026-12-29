@@ -7,4 +7,8 @@ for f in glob.glob(S + '/**/*', recursive=True):
         try: jb.parse(open(f, encoding='utf8').read())
         except Exception as e: print('FICHIER ILLISIBLE', f, e)
     if f.lower().endswith(('.jbeam', '.json', '.lua', '.html', '.js', '.pc', '.dae', '.css', '.txt')) and re.search(r'xava|Users[\\/]|Desktop', open(f, encoding='utf8', errors='ignore').read(), re.I): print('CHEMIN PERSONNEL', f)
+from PIL import Image
+for f in glob.glob(S + '/**/*.png', recursive=True):                                       # le jeu refuse (« Import failed ») toute texture dont un cote n'est pas une puissance de 2 : numeros invisibles, essai du 29/12/2026
+    t = Image.open(f).size
+    if re.search(r'\.(color|data|normal)\.png$', f) and any(c & (c - 1) or c < 16 for c in t): print('TEXTURE REFUSEE PAR LE JEU', os.path.basename(f), t)
 print('taille Mo', sum(os.path.getsize(f) for f in glob.glob(S + '/**/*', recursive=True) if os.path.isfile(f))//2**20)

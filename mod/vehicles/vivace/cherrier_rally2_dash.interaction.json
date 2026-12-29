@@ -11,7 +11,7 @@
       "order": 36.0,
       "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.toggleLaunch() end",
       "title": "Launch control",
-      "desc": "Stage mode, handbrake on, press, full throttle, then release the handbrake"
+      "desc": "Car stopped: press, full throttle, then tap the handbrake to go. Stage mode, handbrake and clutch are done by the car"
     },
     "cherrier_r2_screen_road": {
       "order": 37.0,
@@ -23,7 +23,7 @@
       "order": 38.0,
       "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.setMode(2) end",
       "title": "Display: warm-up",
-      "desc": "Brings the engine and the brakes to temperature with the car stopped"
+      "desc": "Brings the engine and the brakes to temperature with the car stopped. Works only on the service stands"
     },
     "cherrier_r2_screen_stage": {
       "order": 39.0,
@@ -83,7 +83,7 @@
       "order": 48.0,
       "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.masterOff() end",
       "title": "Master switch: everything off",
-      "desc": "Cuts the engine, the ignition and the displays. Press START to go again"
+      "desc": "Battery cut-off: stops the engine and cuts everything. Same action on the driver door side pull, outside"
     },
     "cherrier_r2_notes_earlier": {
       "order": 49.0,
@@ -108,6 +108,18 @@
       "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.toggleMapLight() end",
       "title": "Co-driver map light",
       "desc": "Switches the reading light above the co-driver on or off"
+    },
+    "cherrier_r2_stands": {
+      "order": 53.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.toggleStands() end",
+      "title": "Service stands: remove / fit",
+      "desc": "Puts the car down and takes the stands away. Car stopped, press again to put it back on them"
+    },
+    "cherrier_r2_fire_system": {
+      "order": 30.0,
+      "onDown": "local c = controller.getController('cherrier_rally2_dash') if c then c.fireSystem() end",
+      "title": "Fire system: release",
+      "desc": "Empties the fire extinguisher into the cabin and the engine bay, stops the engine and cuts the battery. One use, refilled at the next car reset"
     }
   }
 }

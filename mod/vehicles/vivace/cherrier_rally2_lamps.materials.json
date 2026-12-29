@@ -1,348 +1,354 @@
 {
-  "cherrier_rally2_lamps": {
-    "name": "cherrier_rally2_lamps",
-    "mapTo": "cherrier_rally2_lamps",
-    "class": "Material",
-    "persistentId": "e8403f74-3288-50bf-9e30-4d62bfa81ce6",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
-      },
-      {},
-      {},
-      {}
+ "cherrier_rally2_lamps": {
+  "name": "cherrier_rally2_lamps",
+  "mapTo": "cherrier_rally2_lamps",
+  "class": "Material",
+  "persistentId": "e8403f74-3288-50bf-9e30-4d62bfa81ce6",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_lamps_carbon": {
+  "name": "cherrier_rally2_lamps_carbon",
+  "mapTo": "cherrier_rally2_lamps_carbon",
+  "class": "Material",
+  "persistentId": "156a7d57-c87f-5ccc-b482-943e398fbab2",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png",
+    "clearCoatFactor": 0.6,
+    "clearCoatRoughnessFactor": 0.08,
+    "detailMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_b.data.png",
+    "detailMapUseUV": 1,
+    "detailBaseColorMapStrength": 0.024,
+    "detailNormalMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_nm.normal.png",
+    "normalDetailMapUseUV": 1,
+    "detailNormalMapStrength": 0.8,
+    "detailScale": [
+     31.25,
+     31.25
+    ]
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_lamp_optic": {
+  "name": "cherrier_rally2_lamp_optic",
+  "mapTo": "cherrier_rally2_lamp_optic",
+  "class": "Material",
+  "persistentId": "8edc6321-6110-5060-9517-f459c84bc88b",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_lamp_optic_off": {
+  "name": "cherrier_rally2_lamp_optic_off",
+  "mapTo": "cherrier_rally2_lamp_optic_off",
+  "class": "Material",
+  "persistentId": "80727a08-e5b5-50b2-a66e-ef722ce15629",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_lamp_optic_on": {
+  "name": "cherrier_rally2_lamp_optic_on",
+  "mapTo": "cherrier_rally2_lamp_optic_on",
+  "class": "Material",
+  "persistentId": "e79eaa0f-2a1a-5907-a7e6-9e3464622c65",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png",
+    "emissiveFactor": [
+     1,
+     1,
+     1
     ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_lamps_carbon": {
-    "name": "cherrier_rally2_lamps_carbon",
-    "mapTo": "cherrier_rally2_lamps_carbon",
-    "class": "Material",
-    "persistentId": "156a7d57-c87f-5ccc-b482-943e398fbab2",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png",
-        "clearCoatFactor": 0.6,
-        "clearCoatRoughnessFactor": 0.08,
-        "detailMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_b.data.png",
-        "detailMapUseUV": 1,
-        "detailBaseColorMapStrength": 0.024,
-        "detailNormalMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_nm.normal.png",
-        "normalDetailMapUseUV": 1,
-        "detailNormalMapStrength": 0.8,
-        "detailScale": [
-          31.25,
-          31.25
-        ]
-      },
-      {},
-      {},
-      {}
+    "emissiveIntensityNits": 10000,
+    "emissiveMap": "/vehicles/vivace/cherrier_rally2_lamps_g.color.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5
+ },
+ "cherrier_rally2_corner_optic": {
+  "name": "cherrier_rally2_corner_optic",
+  "mapTo": "cherrier_rally2_corner_optic",
+  "class": "Material",
+  "persistentId": "153da976-58b1-59d2-a76d-95ca0cbf2a37",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_corner_optic_off": {
+  "name": "cherrier_rally2_corner_optic_off",
+  "mapTo": "cherrier_rally2_corner_optic_off",
+  "class": "Material",
+  "persistentId": "3ccc28bd-d29c-5be8-80d6-b15b19e12082",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5
+ },
+ "cherrier_rally2_corner_optic_on": {
+  "name": "cherrier_rally2_corner_optic_on",
+  "mapTo": "cherrier_rally2_corner_optic_on",
+  "class": "Material",
+  "persistentId": "4a3a3ce4-7e4f-5014-a940-be4a79b7e4c1",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png",
+    "emissiveFactor": [
+     1,
+     1,
+     1
     ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5,
-    "doubleSided": true
-  },
-  "cherrier_rally2_lamp_optic": {
-    "name": "cherrier_rally2_lamp_optic",
-    "mapTo": "cherrier_rally2_lamp_optic",
-    "class": "Material",
-    "persistentId": "8edc6321-6110-5060-9517-f459c84bc88b",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
-      },
-      {},
-      {},
-      {}
+    "emissiveIntensityNits": 10000,
+    "emissiveMap": "/vehicles/vivace/cherrier_rally2_lamps_g.color.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5
+ },
+ "cherrier_rally2_lamp_glass": {
+  "name": "cherrier_rally2_lamp_glass",
+  "mapTo": "cherrier_rally2_lamp_glass",
+  "class": "Material",
+  "persistentId": "3df40fcc-5161-5c3f-b5f6-57ea11b0b38c",
+  "Stages": [
+   {
+    "baseColorFactor": [
+     0.03,
+     0.03,
+     0.035,
+     1
     ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_lamp_optic_off": {
-    "name": "cherrier_rally2_lamp_optic_off",
-    "mapTo": "cherrier_rally2_lamp_optic_off",
-    "class": "Material",
-    "persistentId": "80727a08-e5b5-50b2-a66e-ef722ce15629",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_lamp_optic_on": {
-    "name": "cherrier_rally2_lamp_optic_on",
-    "mapTo": "cherrier_rally2_lamp_optic_on",
-    "class": "Material",
-    "persistentId": "e79eaa0f-2a1a-5907-a7e6-9e3464622c65",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png",
-        "emissiveFactor": [
-          1,
-          1,
-          1
-        ],
-        "emissiveIntensityNits": 10000,
-        "emissiveMap": "/vehicles/vivace/cherrier_rally2_lamps_g.color.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_corner_optic": {
-    "name": "cherrier_rally2_corner_optic",
-    "mapTo": "cherrier_rally2_corner_optic",
-    "class": "Material",
-    "persistentId": "153da976-58b1-59d2-a76d-95ca0cbf2a37",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_corner_optic_off": {
-    "name": "cherrier_rally2_corner_optic_off",
-    "mapTo": "cherrier_rally2_corner_optic_off",
-    "class": "Material",
-    "persistentId": "3ccc28bd-d29c-5be8-80d6-b15b19e12082",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_corner_optic_on": {
-    "name": "cherrier_rally2_corner_optic_on",
-    "mapTo": "cherrier_rally2_corner_optic_on",
-    "class": "Material",
-    "persistentId": "4a3a3ce4-7e4f-5014-a940-be4a79b7e4c1",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamps_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamps_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamps_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_lamps_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_lamps_ao.data.png",
-        "emissiveFactor": [
-          1,
-          1,
-          1
-        ],
-        "emissiveIntensityNits": 10000,
-        "emissiveMap": "/vehicles/vivace/cherrier_rally2_lamps_g.color.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_lamp_glass": {
-    "name": "cherrier_rally2_lamp_glass",
-    "mapTo": "cherrier_rally2_lamp_glass",
-    "class": "Material",
-    "persistentId": "3df40fcc-5161-5c3f-b5f6-57ea11b0b38c",
-    "Stages": [
-      {
-        "baseColorFactor": [
-          0.03,
-          0.03,
-          0.035,
-          1
-        ],
-        "opacityFactor": 0.1,
-        "metallicFactor": 0,
-        "roughnessFactor": 0.05
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "PreMulAlpha",
-    "version": 1.5,
-    "castShadows": false,
-    "translucent": true,
-    "translucentRecvShadows": true,
-    "alphaRef": 0
-  },
-  "cherrier_rally2_lamp_glass_dmg": {
-    "name": "cherrier_rally2_lamp_glass_dmg",
-    "mapTo": "cherrier_rally2_lamp_glass_dmg",
-    "class": "Material",
-    "persistentId": "7306fbd6-0343-5a3c-b54c-687df11a75cd",
-    "Stages": [
-      {
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_b.color.png",
-        "opacityMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_o.data.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_r.data.png",
-        "roughnessFactor": 1,
-        "metallicFactor": 0,
-        "pixelSpecular": true
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "PreMulAlpha",
-    "version": 1.5,
-    "castShadows": false,
-    "translucent": true,
-    "translucentRecvShadows": true,
-    "alphaRef": 0,
-    "doubleSided": true
-  },
-  "cherrier_rally2_hood_latch": {
-    "name": "cherrier_rally2_hood_latch",
-    "mapTo": "cherrier_rally2_hood_latch",
-    "class": "Material",
-    "persistentId": "02a3f444-f444-5492-b1c6-258e18da555b",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_hood_latch_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_hood_latch_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_hood_latch_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_hood_latch_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_hood_latch_ao.data.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_brake_hose": {
-    "name": "cherrier_rally2_brake_hose",
-    "mapTo": "cherrier_rally2_brake_hose",
-    "class": "Material",
-    "persistentId": "61e89520-719e-5a9c-a6e9-4ca89e574e84",
-    "Stages": [
-      {
-        "metallicFactor": 0,
-        "roughnessFactor": 1,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_brake_hose_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_brake_hose_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_brake_hose_r.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_brake_hose_ao.data.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "materialTag0": "beamng",
-    "materialTag1": "vehicle",
-    "translucentBlendOp": "None",
-    "version": 1.5
-  }
+    "opacityFactor": 0.1,
+    "metallicFactor": 0,
+    "roughnessFactor": 0.05
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "PreMulAlpha",
+  "version": 1.5,
+  "castShadows": false,
+  "translucent": true,
+  "translucentRecvShadows": true,
+  "alphaRef": 0
+ },
+ "cherrier_rally2_lamp_glass_dmg": {
+  "name": "cherrier_rally2_lamp_glass_dmg",
+  "mapTo": "cherrier_rally2_lamp_glass_dmg",
+  "class": "Material",
+  "persistentId": "7306fbd6-0343-5a3c-b54c-687df11a75cd",
+  "Stages": [
+   {
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_b.color.png",
+    "opacityMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_o.data.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_lamp_glass_dmg_r.data.png",
+    "roughnessFactor": 1,
+    "metallicFactor": 0,
+    "pixelSpecular": true
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "PreMulAlpha",
+  "version": 1.5,
+  "castShadows": false,
+  "translucent": true,
+  "translucentRecvShadows": true,
+  "alphaRef": 0,
+  "doubleSided": true
+ },
+ "cherrier_rally2_hood_latch": {
+  "name": "cherrier_rally2_hood_latch",
+  "mapTo": "cherrier_rally2_hood_latch",
+  "class": "Material",
+  "persistentId": "02a3f444-f444-5492-b1c6-258e18da555b",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_hood_latch_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_hood_latch_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_hood_latch_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_hood_latch_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_hood_latch_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_brake_hose": {
+  "name": "cherrier_rally2_brake_hose",
+  "mapTo": "cherrier_rally2_brake_hose",
+  "class": "Material",
+  "persistentId": "61e89520-719e-5a9c-a6e9-4ca89e574e84",
+  "Stages": [
+   {
+    "metallicFactor": 0,
+    "roughnessFactor": 1,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_brake_hose_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_brake_hose_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_brake_hose_r.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_brake_hose_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ }
 }

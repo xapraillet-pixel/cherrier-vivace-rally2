@@ -1,195 +1,196 @@
 {
-  "cherrier_rally2_dash": {
-    "name": "cherrier_rally2_dash",
-    "mapTo": "cherrier_rally2_dash",
-    "class": "Material",
-    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c301",
-    "Stages": [
-      {
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_dash_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_dash_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_dash_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_dash_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_dash_ao.data.png",
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true
-      },
-      {},
-      {},
-      {}
+ "cherrier_rally2_dash": {
+  "name": "cherrier_rally2_dash",
+  "mapTo": "cherrier_rally2_dash",
+  "class": "Material",
+  "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c301",
+  "Stages": [
+   {
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_dash_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_dash_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_dash_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_dash_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_dash_ao.data.png",
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_flock": {
+  "name": "cherrier_rally2_flock",
+  "mapTo": "cherrier_rally2_flock",
+  "class": "Material",
+  "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c302",
+  "Stages": [
+   {
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_flock_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_flock_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_flock_r.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_dash_ao.data.png",
+    "ambientOcclusionMapUseUV": 1,
+    "metallicFactor": 0,
+    "roughnessFactor": 1
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5
+ },
+ "cherrier_rally2_screen": {
+  "name": "cherrier_rally2_screen",
+  "mapTo": "cherrier_rally2_screen",
+  "class": "Material",
+  "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c303",
+  "Stages": [
+   {
+    "baseColorFactor": [
+     0.02,
+     0.02,
+     0.02,
+     1
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_flock": {
-    "name": "cherrier_rally2_flock",
-    "mapTo": "cherrier_rally2_flock",
-    "class": "Material",
-    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c302",
-    "Stages": [
-      {
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_flock_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_flock_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_flock_r.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_dash_ao.data.png",
-        "ambientOcclusionMapUseUV": 1,
-        "metallicFactor": 0,
-        "roughnessFactor": 1
-      },
-      {},
-      {},
-      {}
+    "emissive": true,
+    "emissiveFactor": [
+     1,
+     1,
+     1
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_screen": {
-    "name": "cherrier_rally2_screen",
-    "mapTo": "cherrier_rally2_screen",
-    "class": "Material",
-    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c303",
-    "Stages": [
-      {
-        "baseColorFactor": [
-          0.02,
-          0.02,
-          0.02,
-          1
-        ],
-        "emissive": true,
-        "emissiveFactor": [
-          1,
-          1,
-          1
-        ],
-        "emissiveIntensityNits": 1000,
-        "emissiveMap": "@cherrier_rally2_screen",
-        "metallicFactor": 0,
-        "roughnessFactor": 0.16
-      },
-      {},
-      {},
-      {}
+    "emissiveIntensityNits": 1000,
+    "emissiveMap": "@cherrier_rally2_screen",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.16
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "castShadows": false
+ },
+ "cherrier_rally2_screen_dim": {
+  "name": "cherrier_rally2_screen_dim",
+  "mapTo": "cherrier_rally2_screen_dim",
+  "class": "Material",
+  "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c304",
+  "Stages": [
+   {
+    "baseColorFactor": [
+     0.02,
+     0.02,
+     0.02,
+     1
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5,
-    "castShadows": false
-  },
-  "cherrier_rally2_screen_dim": {
-    "name": "cherrier_rally2_screen_dim",
-    "mapTo": "cherrier_rally2_screen_dim",
-    "class": "Material",
-    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c304",
-    "Stages": [
-      {
-        "baseColorFactor": [
-          0.02,
-          0.02,
-          0.02,
-          1
-        ],
-        "emissive": true,
-        "emissiveFactor": [
-          1,
-          1,
-          1
-        ],
-        "emissiveIntensityNits": 200,
-        "emissiveMap": "@cherrier_rally2_screen",
-        "metallicFactor": 0,
-        "roughnessFactor": 0.16
-      },
-      {},
-      {},
-      {}
+    "emissive": true,
+    "emissiveFactor": [
+     1,
+     1,
+     1
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5,
-    "castShadows": false
-  },
-  "cherrier_rally2_screen_broken": {
-    "name": "cherrier_rally2_screen_broken",
-    "mapTo": "cherrier_rally2_screen_broken",
-    "class": "Material",
-    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c305",
-    "Stages": [
-      {
-        "baseColorFactor": [
-          0.03,
-          0.03,
-          0.03,
-          1
-        ],
-        "metallicFactor": 0.3,
-        "roughnessFactor": 0.45
-      },
-      {},
-      {},
-      {}
+    "emissiveIntensityNits": 200,
+    "emissiveMap": "@cherrier_rally2_screen",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.16
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "castShadows": false
+ },
+ "cherrier_rally2_screen_broken": {
+  "name": "cherrier_rally2_screen_broken",
+  "mapTo": "cherrier_rally2_screen_broken",
+  "class": "Material",
+  "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c305",
+  "Stages": [
+   {
+    "baseColorFactor": [
+     0.03,
+     0.03,
+     0.03,
+     1
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5,
-    "castShadows": false
-  },
-  "cherrier_rally2_screen_off": {
-    "name": "cherrier_rally2_screen_off",
-    "mapTo": "cherrier_rally2_screen_off",
-    "class": "Material",
-    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c306",
-    "Stages": [
-      {
-        "baseColorFactor": [
-          0.02,
-          0.02,
-          0.02,
-          1
-        ],
-        "metallicFactor": 0,
-        "roughnessFactor": 0.16
-      },
-      {},
-      {},
-      {}
+    "metallicFactor": 0.3,
+    "roughnessFactor": 0.45
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "castShadows": false
+ },
+ "cherrier_rally2_screen_off": {
+  "name": "cherrier_rally2_screen_off",
+  "mapTo": "cherrier_rally2_screen_off",
+  "class": "Material",
+  "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c306",
+  "Stages": [
+   {
+    "baseColorFactor": [
+     0.02,
+     0.02,
+     0.02,
+     1
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5,
-    "castShadows": false
-  },
-  "cherrier_rally2_signal_on": {
-    "name": "cherrier_rally2_signal_on",
-    "mapTo": "cherrier_rally2_signal_on",
-    "class": "Material",
-    "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c307",
-    "Stages": [
-      {
-        "baseColorMap": "/vehicles/vivace/vivace_lights_d.color.png",
-        "emissiveFactor": [
-          1,
-          0.4811,
-          0
-        ],
-        "emissiveIntensityNits": 60000,
-        "emissiveMap": "/vehicles/vivace/vivace_lights_g.color.png",
-        "metallicFactor": 1,
-        "metallicMap": "/vehicles/vivace/vivace_lights_s.color.png",
-        "normalMap": "/vehicles/vivace/vivace_lights_n.normal.png",
-        "roughnessMap": "/vehicles/vivace/vivace_lights_r.color.png",
-        "pixelSpecular": true
-      },
-      {},
-      {},
-      {}
+    "metallicFactor": 0,
+    "roughnessFactor": 0.16
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "castShadows": false
+ },
+ "cherrier_rally2_signal_on": {
+  "name": "cherrier_rally2_signal_on",
+  "mapTo": "cherrier_rally2_signal_on",
+  "class": "Material",
+  "persistentId": "b2a4b0c6-0d6e-4c52-9b7e-51d8f1a4c307",
+  "Stages": [
+   {
+    "baseColorMap": "/vehicles/vivace/vivace_lights_d.color.png",
+    "emissiveFactor": [
+     1,
+     0.4811,
+     0
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5,
-    "translucent": true
-  }
+    "emissiveIntensityNits": 60000,
+    "emissiveMap": "/vehicles/vivace/vivace_lights_g.color.png",
+    "metallicFactor": 1,
+    "metallicMap": "/vehicles/vivace/vivace_lights_s.color.png",
+    "normalMap": "/vehicles/vivace/vivace_lights_n.normal.png",
+    "roughnessMap": "/vehicles/vivace/vivace_lights_r.color.png",
+    "pixelSpecular": true
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "translucent": true
+ }
 }

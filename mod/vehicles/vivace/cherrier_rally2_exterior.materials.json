@@ -1,34 +1,35 @@
 {
-  "cherrier_rally2_exterior": {
-    "name": "cherrier_rally2_exterior",
-    "mapTo": "cherrier_rally2_exterior",
-    "class": "Material",
-    "persistentId": "781c0402-05af-50e9-a232-85072c4e0c57",
-    "Stages": [
-      {
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_exterior_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_exterior_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_exterior_r.data.png",
-        "metallicFactor": 0,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "detailMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_b.data.png",
-        "detailMapUseUV": 1,
-        "detailBaseColorMapStrength": 0.024,
-        "detailNormalMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_nm.normal.png",
-        "normalDetailMapUseUV": 1,
-        "detailNormalMapStrength": 0.8,
-        "detailScale": [
-          31.25,
-          31.25
-        ]
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5
-  }
+ "cherrier_rally2_exterior": {
+  "name": "cherrier_rally2_exterior",
+  "mapTo": "cherrier_rally2_exterior",
+  "class": "Material",
+  "persistentId": "781c0402-05af-50e9-a232-85072c4e0c57",
+  "Stages": [
+   {
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_exterior_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_exterior_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_exterior_r.data.png",
+    "metallicFactor": 0,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "detailMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_b.data.png",
+    "detailMapUseUV": 1,
+    "detailBaseColorMapStrength": 0.024,
+    "detailNormalMap": "/vehicles/vivace/cherrier_rally2_detail_carbon_nm.normal.png",
+    "normalDetailMapUseUV": 1,
+    "detailNormalMapStrength": 0.8,
+    "detailScale": [
+     31.25,
+     31.25
+    ]
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ }
 }

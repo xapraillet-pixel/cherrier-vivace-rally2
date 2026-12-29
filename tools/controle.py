@@ -1,7 +1,7 @@
-# Controle hors jeu : pieces montees, masse, puissance, stabilite, comparees a la voiture officielle.  python Outils/controle.py
+# Controle hors jeu : pieces montees, masse, puissance, stabilite, comparees a la voiture officielle.  python Outils/controle.py  VIVACE=<vivace assemble> devant : la version assemblee
 import sys, os, json, math, collections, numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI); import jb
-V = os.path.join(ICI, '..', 'Voiture du jeu'); M = os.path.join(ICI, '..', 'Mod', 'cherrier_rally2', 'vehicles', 'vivace'); OFF = os.path.join(V, 'vehicles', 'vivace'); P = jb.load_parts([os.path.join(V, 'vehicles'), os.path.join(V, 'common_jbeam'), M]); DT = 5e-4
+V = os.path.join(ICI, '..', 'Voiture du jeu'); M = os.environ.get('VIVACE') or os.path.join(ICI, '..', 'Mod', 'cherrier_rally2', 'vehicles', 'vivace'); OFF = os.path.join(V, 'vehicles', 'vivace'); P = jb.load_parts([os.path.join(V, 'vehicles'), os.path.join(V, 'common_jbeam'), M]); DT = 5e-4
 def fusion(O, cle):
     o = {}
     for p in O:

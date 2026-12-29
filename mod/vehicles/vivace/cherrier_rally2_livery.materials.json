@@ -45,9 +45,21 @@
     "normalMap": "/vehicles/vivace/vivace_main_nm.normal.png",
     "opacityMap": "/vehicles/vivace/cherrier_rally2_works_trim_o.data.png"
    },
-   {}
+   {
+    "ambientOcclusionMap": "/vehicles/vivace/vivace_main_ao.data.png",
+    "baseColorFactor": [
+     0.76,
+     0.76,
+     0.76,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.45,
+    "normalMap": "/vehicles/vivace/vivace_main_nm.normal.png",
+    "opacityMap": "/vehicles/vivace/cherrier_rally2_works_inner_o.data.png"
+   }
   ],
-  "activeLayers": 3,
+  "activeLayers": 4,
   "dynamicCubemap": true,
   "materialTag0": "beamng",
   "materialTag1": "vehicle",
@@ -74,6 +86,6 @@
   "materialTag0": "beamng",
   "materialTag1": "vehicle",
   "version": 1.5,
-  "doubleSided": true
+  "doubleSided": false
  }
 }

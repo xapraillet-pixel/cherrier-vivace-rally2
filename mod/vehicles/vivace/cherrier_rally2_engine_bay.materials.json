@@ -1,105 +1,106 @@
 {
-  "cherrier_rally2_engine_bay": {
-    "name": "cherrier_rally2_engine_bay",
-    "mapTo": "cherrier_rally2_engine_bay",
-    "class": "Material",
-    "persistentId": "6d1f0f52-7c1e-4b0a-9a0e-2a7c5f0e9b11",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png"
-      },
-      {},
-      {},
-      {}
+ "cherrier_rally2_engine_bay": {
+  "name": "cherrier_rally2_engine_bay",
+  "mapTo": "cherrier_rally2_engine_bay",
+  "class": "Material",
+  "persistentId": "6d1f0f52-7c1e-4b0a-9a0e-2a7c5f0e9b11",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5,
+  "doubleSided": true
+ },
+ "cherrier_rally2_header": {
+  "name": "cherrier_rally2_header",
+  "mapTo": "cherrier_rally2_header",
+  "class": "Material",
+  "persistentId": "b1c6a0f2-5f0e-4b57-9d39-6a0d2f7f1c21",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5
+ },
+ "cherrier_rally2_turbine": {
+  "name": "cherrier_rally2_turbine",
+  "mapTo": "cherrier_rally2_turbine",
+  "class": "Material",
+  "persistentId": "b1c6a0f2-5f0e-4b57-9d39-6a0d2f7f1c22",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png"
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5
+ },
+ "cherrier_rally2_engine_glow": {
+  "name": "cherrier_rally2_engine_glow",
+  "mapTo": "cherrier_rally2_engine_glow",
+  "class": "Material",
+  "persistentId": "b1c6a0f2-5f0e-4b57-9d39-6a0d2f7f1c23",
+  "Stages": [
+   {
+    "metallicFactor": 1,
+    "roughnessFactor": 1,
+    "pixelSpecular": true,
+    "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
+    "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
+    "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
+    "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
+    "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png",
+    "emissiveMap": "/vehicles/vivace/cherrier_rally2_engine_glow.color.png",
+    "emissiveFactor": [
+     1,
+     0.24,
+     0.03
     ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_header": {
-    "name": "cherrier_rally2_header",
-    "mapTo": "cherrier_rally2_header",
-    "class": "Material",
-    "persistentId": "b1c6a0f2-5f0e-4b57-9d39-6a0d2f7f1c21",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_turbine": {
-    "name": "cherrier_rally2_turbine",
-    "mapTo": "cherrier_rally2_turbine",
-    "class": "Material",
-    "persistentId": "b1c6a0f2-5f0e-4b57-9d39-6a0d2f7f1c22",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png"
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5
-  },
-  "cherrier_rally2_engine_glow": {
-    "name": "cherrier_rally2_engine_glow",
-    "mapTo": "cherrier_rally2_engine_glow",
-    "class": "Material",
-    "persistentId": "b1c6a0f2-5f0e-4b57-9d39-6a0d2f7f1c23",
-    "Stages": [
-      {
-        "metallicFactor": 1,
-        "roughnessFactor": 1,
-        "pixelSpecular": true,
-        "baseColorMap": "/vehicles/vivace/cherrier_rally2_engine_b.color.png",
-        "normalMap": "/vehicles/vivace/cherrier_rally2_engine_nm.normal.png",
-        "roughnessMap": "/vehicles/vivace/cherrier_rally2_engine_r.data.png",
-        "metallicMap": "/vehicles/vivace/cherrier_rally2_engine_m.data.png",
-        "ambientOcclusionMap": "/vehicles/vivace/cherrier_rally2_engine_ao.data.png",
-        "emissiveMap": "/vehicles/vivace/cherrier_rally2_engine_glow.color.png",
-        "emissiveFactor": [
-          1,
-          0.24,
-          0.03
-        ],
-        "emissiveIntensityNits": 3000
-      },
-      {},
-      {},
-      {}
-    ],
-    "dynamicCubemap": true,
-    "translucentBlendOp": "None",
-    "version": 1.5
-  }
+    "emissiveIntensityNits": 3000
+   },
+   {},
+   {},
+   {}
+  ],
+  "dynamicCubemap": true,
+  "translucentBlendOp": "None",
+  "version": 1.5
+ }
 }

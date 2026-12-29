@@ -3,7 +3,7 @@ import sys, os, io, re, json, zipfile, numpy as np
 from PIL import Image
 I = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, I); import jb, hab_scene as H, livree_scene as S
 V, cfg = sys.argv[1:3]; T = 'D:/rallye2_pres/'; os.makedirs(T + 'tex', exist_ok=True)
-ZR = dict(gravel=(.281, .276), asphalt=(.335, .333))[cfg]                                 # hauteur des moyeux a l'arret : terre mesuree avant ; asphalte = equilibre des ressorts (70 000 et 52 000 N/m, precharge 30 et 32 mm)
+ZR = dict(gravel=(.281, .276), asphalt=(.335, .333), snow=(.281, .276), service=(.281, .276))[cfg]                                 # hauteur des moyeux a l'arret : terre mesuree avant ; asphalte = equilibre des ressorts (70 000 et 52 000 N/m, precharge 30 et 32 mm)
 P = jb.load_parts([os.path.join(H.VEH, 'vehicles'), os.path.join(H.VEH, 'common_jbeam'), V]); pc = json.load(open(V + '/rally2_%s.pc' % cfg)); O = jb.assemble(P, pc['parts'], 'vivace'); nd, bm, v = jb.build(P, O, pc['vars'])
 ZC, ZV = zipfile.ZipFile(H.JEU + 'common.zip'), zipfile.ZipFile(H.JEU + 'vivace.zip'); NC, NV = ZC.namelist(), ZV.namelist(); D = {}; i = 0; manque = []; pos = []
 def nom_(n): m = re.findall(r"'((?:vivace|ardente)_\w+)'", n) if n[0] == '$' else 0; return m[0] if m else n
@@ -35,6 +35,8 @@ def pose(p, n, R, t, ov, prop=0):
         for c, x in zip('pnuv', X): D['%d|%s|%s|%s|%s' % (i, n, m, p, c)] = x.astype(np.float32)
         i += 1
 for p, n, o, ov, pr in pos:
+    if pr is not None and isinstance(pr[-1], dict) and 'baseTranslationGlobal' in pr[-1]:       # position donnee dans le repere de la voiture (leviers d'attaches, tirettes) : ignoree avant le 29/12/2026, leviers du hayon absents
+        g_, r_ = pr[-1]['baseTranslationGlobal'], pr[-1].get('baseRotationGlobal', {}); assert not any(r_.values()), (n, r_); pose(p, n, np.eye(3), np.array([g_[k_] for k_ in 'xyz'], float), ov); continue
     if pr is not None:
         R, F, t = H.repere(nd, *pr[2:5], pr[5]); b = pr[-1].get('baseTranslation') if isinstance(pr[-1], dict) else None; pose(p, n, R, t + (F @ np.array([b['x'], b['y'], b['z']]) if b else 0), ov, 1); continue
     f = lambda k, d: np.array([jb.num((o.get(k) if isinstance(o.get(k), dict) else {}).get(a, d), d) for a in 'xyz']); R, t = np.eye(3), np.zeros(3)
@@ -72,6 +74,8 @@ def image(f):
 for m in sorted(us):
     if m not in J: print('matiere inconnue', m); continue
     Q[m] = dict(etages=[{a: (image(b) if a.endswith('Map') and isinstance(b, str) and b[:1] != '@' else b) for a, b in s.items()} for s in J[m]['Stages'] if s], transparent=J[m].get('translucent') or J[m].get('alphaTest'), deux=J[m].get('doubleSided'))
+for m in J:                                                                               # livrees a nous : peinture, bandeau, numeros, equipages (images_simples.py)
+    if '.cherrier_rally2_' in m and '.skin' in m: Q[m] = dict(etages=[{a: (image(b) if a.endswith('Map') and isinstance(b, str) and b[:1] != '@' else b) for a, b in s.items()} for s in J[m]['Stages'] if s], transparent=J[m].get('translucent') or J[m].get('alphaTest'), deux=J[m].get('doubleSided'))
 W = json.load(open(T + 'mats.json')) if os.path.exists(T + 'mats.json') else {}; W.update(Q); json.dump(W, open(T + 'mats.json', 'w'), indent=1); print('textures introuvables', sorted(abs_)); c = {}
 for m in Q:
     for s in Q[m]['etages']:

@@ -1,0 +1,54 @@
+{
+ "cherrier_rally2_lining_white": {
+  "name": "cherrier_rally2_lining_white",
+  "mapTo": "cherrier_rally2_lining_white",
+  "activeLayers": 1,
+  "version": 1.5,
+  "class": "Material",
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "dynamicCubemap": true,
+  "Stages": [
+   {
+    "baseColorFactor": [
+     0.8,
+     0.8,
+     0.79,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.45
+   },
+   {},
+   {},
+   {}
+  ]
+ },
+ "cherrier_rally2_lining_black": {
+  "name": "cherrier_rally2_lining_black",
+  "mapTo": "cherrier_rally2_lining_black",
+  "activeLayers": 1,
+  "version": 1.5,
+  "class": "Material",
+  "materialTag0": "beamng",
+  "materialTag1": "vehicle",
+  "translucentBlendOp": "None",
+  "dynamicCubemap": true,
+  "Stages": [
+   {
+    "baseColorFactor": [
+     0.018,
+     0.018,
+     0.02,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.55
+   },
+   {},
+   {},
+   {}
+  ]
+ }
+}
