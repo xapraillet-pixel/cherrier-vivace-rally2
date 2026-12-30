@@ -9,7 +9,7 @@ Full documentation with pictures and working displays: https://www.raceware.dev/
 ![Gravel and asphalt versions](images/gravel_and_asphalt.jpg)
 ![Asphalt version, side](images/asphalt_side.jpg)
 
-*Studio renders of the models in the mod, made outside the game.*
+*Studio renders of the models in the mod, made outside the game, before the tow rings were added.*
 
 ## Install
 
@@ -43,10 +43,11 @@ repository. The installer reads them from your copy of the game, applies our cha
 ## What it is
 
 - 1.6 turbo engine with a 32 mm restrictor: 295 hp and 432 Nm (calculated), anti-lag and launch control
-- 5-speed sequential gearbox, four-wheel drive, 1,281 kg dry on gravel with a spare wheel on board
+- 5-speed sequential gearbox, four-wheel drive, 1,283 kg dry on gravel with a spare wheel on board
 - Two working displays and a button box, with road, warm-up and stage modes
 - Gravel, asphalt and studded snow set-ups, and a service version on stands
 - Roll cage, bucket seats, fire system, battery cut-off, fuel cell inside the cabin, one or two spare wheels, tools
+- Tow rings front and rear, fixed to the body behind a hole in each bumper
 - Night-stage light pod, to add in the parts menu
 - Five liveries with their numbers and crews: Raceware 99, Works 9 (colourable), Oilex 34, Blastr 77 and Unlimited 7
 
@@ -67,6 +68,7 @@ repository. The installer reads them from your copy of the game, applies our cha
 - An "Instability detected" message appeared during a test. The probable cause is corrected in this version, but not confirmed in the game.
 - The gravel mudflaps used to flutter at speed. They were stiffened and have not been driven since.
 - The crash damage of the front grille can look odd.
+- The tow rings are new: hooking a strap to them has not been tried in the game yet.
 - The handling has had little testing on full stages, and the grip of the studded tyres is an estimate.
 
 Found something else? Open an issue: say what you were doing, and add a screenshot and your `beamng.log` file.

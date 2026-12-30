@@ -47,5 +47,5 @@ for m_ in (arriere_lots, composite_lots, vitres_lots, cabine_lots, dessous_lots,
 interieur_blanc.pose(V); import elargisseur_porte; elargisseur_porte.poser(V); deux_faces.pose(V); cabine_lots.chandelles(V)
 import tenue_lots, service_lots, hayon_lots, autocollants_lots, securite_lots                             # essai du 29/12/2026 apres-midi ; service_lots modifie la configuration sur chandelles, donc apres elle
 for m_ in (tenue_lots, service_lots, hayon_lots, autocollants_lots, securite_lots): print('\n--', m_.__name__); m_.poser(V)
-import decos_lots, equipages_lots; decos_lots.poser(V); equipages_lots.poser(V); service_lots.sans_rampe(V); import essai6_lots; essai6_lots.poser(V); import essai7_lots; essai7_lots.poser(V)                # apres interieur_blanc : decos clientes et leurs equipages
+import decos_lots, equipages_lots; decos_lots.poser(V); equipages_lots.poser(V); service_lots.sans_rampe(V); import essai6_lots; essai6_lots.poser(V); import essai7_lots; essai7_lots.poser(V); import porte_tranche; porte_tranche.poser(V); import remorquage_lots; remorquage_lots.poser(V)                # apres interieur_blanc : decos clientes et leurs equipages
 print('\nDOSSIER', BASE)
