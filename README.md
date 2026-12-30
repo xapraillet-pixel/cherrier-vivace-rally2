@@ -79,7 +79,7 @@ Found something else? Open an issue: say what you were doing, and add a screensh
 |---|---|
 | `install.bat`, `installer/` | The installer, and the recipe it follows: references to positions in the game's files, plus our own values |
 | `mod/` | Our 3D models, textures, sounds, Lua controllers and configurations |
-| `tools/` | The Python and Blender scripts that build, check and simulate the car (comments in French) |
+| `tools/` | The Python and Blender scripts that build, check and simulate the car (comments in French), and `make_zip.bat`, which packs the finished car into one ZIP |
 | `images/` | Preview renders |
 
 ## Rights
