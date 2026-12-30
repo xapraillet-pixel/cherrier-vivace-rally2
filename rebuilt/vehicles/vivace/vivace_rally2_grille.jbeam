@@ -1,0 +1,4 @@
+{"vivace_grille_wide_works_rally2":{"information":{"authors":"Raceware", "name":"Rally2 Works Front Grille", "value":340},
+"slotType":"vivace_grille_wide", "flexbodies":[["mesh", "[group]:", "nonFlexMaterials"],
+["vivace_grille_wide_a", ["vivace_bumper_F"]],
+["cherrier_rally2_grille_lower", ["vivace_bumper_F"]]]}}

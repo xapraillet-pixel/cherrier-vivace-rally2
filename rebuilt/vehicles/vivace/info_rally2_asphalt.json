@@ -1,0 +1,4 @@
+{"Configuration":"Rally2 Asphalt", "Description":"Works Rally2 car, asphalt trim: 32 mm restrictor, 5-speed sequential, 1286 kg dry.", "Config Type":"Rally", "Drivetrain":"AWD", "Fuel Type":"Gasoline", "Induction Type":"Turbo", "Propulsion":"ICE", "Transmission":"Sequential", "Value":285000, "Population":2, "InsuranceClass":"prestige", "Weight":1312, "Power":295, "Torque":432, "PowerPeakRPM":"5000 - 6500", "TorquePeakRPM":"3500 - 4500", "Weight/Power":4.31, "BoundingBox":[[-0.8272, -1.858, -0.238],
+[1.1472, 2.542, 1.9049]],
+"vehicleSelectorSubCluster":"vehiclesData.vivace.vehicleSelectorSubCluster", "vehicleSelectorSubGroup":"vehiclesData.vivace.vehicleSelectorSubCluster", "defaultMultiPaintSetup":{"name":"Rally2 Works Green", "paint1":"cherrier_rally2_green", "paint2":"cherrier_rally2_black", "paint3":"cherrier_rally2_white"},
+"paintCollections":["cherrier_rally2_works"]}

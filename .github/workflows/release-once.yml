@@ -1,0 +1,24 @@
+name: one-off release
+on:
+  push:
+    branches: [release-build]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and check the ZIP
+        run: |
+          set -e
+          mkdir out
+          cp -a mod/. out/
+          cp -a rebuilt/. out/
+          test "$(find out -type f | wc -l)" -eq 262
+          (cd out && sha256sum --quiet -c ../manifest.sha256)
+          (cd out && zip -qr -9 -X ../cherrier_rally2.zip art vehicles)
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.1.0 cherrier_rally2.zip --repo "$GITHUB_REPOSITORY" --target 407c5ae80e107a1605fe2da48a4d73e80cdba856 --title "RWr2, first trial version" --notes-file notes.md --latest

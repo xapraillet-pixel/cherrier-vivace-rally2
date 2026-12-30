@@ -1,0 +1,13 @@
+{"cherrier_rally2_decals":{"information":{"authors":"Cherrier Rally2", "name":"Numbers & Safety Decals", "value":60},
+"slotType":"cherrier_rally2_decals", "flexbodies":[["mesh", "[group]:", "nonFlexMaterials"],
+["cherrier_rally2_decals_side_L0", ["vivace_door_RL"]],
+["cherrier_rally2_decals_side_L1", ["vivace_door_RL"]],
+["cherrier_rally2_decals_side_L2", ["vivace_body"]],
+["cherrier_rally2_decals_side_L3", ["vivace_body"]],
+["cherrier_rally2_decals_side_R0", ["vivace_door_RR"]],
+["cherrier_rally2_decals_side_R1", ["vivace_door_RR"]],
+["cherrier_rally2_decals_side_R2", ["vivace_body"]],
+["cherrier_rally2_decals_side_R3", ["vivace_body"]],
+["cherrier_rally2_decals_rear_screen", ["vivace_tailgate"]],
+["cherrier_rally2_decals_safety_F", ["vivace_hood"]],
+["cherrier_rally2_decals_safety_R", ["vivace_bumper_R"]]]}}
