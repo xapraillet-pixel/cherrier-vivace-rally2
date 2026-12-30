@@ -13,26 +13,22 @@ Full documentation with pictures and working displays: https://www.raceware.dev/
 
 ## Install
 
-You need Windows and your own copy of BeamNG.drive. This version is made for **game version 0.41**.
+You need your own copy of BeamNG.drive. This version is made for **game version 0.41**.
 
-1. Click **[Download ZIP](https://github.com/xapraillet-pixel/cherrier-vivace-rally2/archive/refs/heads/main.zip)**.
-2. Right-click the ZIP, choose **Extract All**. Do not run the installer from inside the ZIP.
-3. Close BeamNG.drive.
-4. In the extracted folder, double-click **`install.bat`**. If Windows shows a blue warning, it is because the file is not signed: click *More info*, then *Run anyway*. You can open `installer/install.ps1` in Notepad to read what it does.
-5. Wait for the green **Done** line, about a minute.
-6. Start the game: **Vehicles > Cherrier Vivace**, then pick a **Rally2** configuration (gravel, asphalt, snow, or service on its stands).
+1. Download **[cherrier_rally2.zip](https://github.com/xapraillet-pixel/cherrier-vivace-rally2/releases/latest/download/cherrier_rally2.zip)** (about 130 MB).
+2. Close BeamNG.drive.
+3. Put the ZIP in your mods folder, `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods`. Do not extract it.
+4. Start the game: **Vehicles > Cherrier Vivace**, then pick a **Rally2** configuration (gravel, asphalt, snow, or service on its stands).
 
-Copying the `mod` folder by hand does not work: the body panels and the physics files are missing until the installer has built them.
+**Installed it before with `install.bat`?** Delete `mods\unpacked\cherrier_rally2` first, or you will have the car twice.
 
-**What the installer does.** Some parts of the car are adapted from the game's own Vivace, so they are not in this
-repository. The installer reads them from your copy of the game, applies our changes, and puts the finished car in your mods folder
-(`mods/unpacked/cherrier_rally2`). It never changes the game's own files and needs no administrator rights.
+**Update:** replace the ZIP with the new one. **Uninstall:** delete the ZIP.
 
-**Update:** download the ZIP again and run `install.bat`. Your previous version is kept in a `cherrier_rally2_old_...` folder, next to the `mods` folder.
+### Or build it from your own copy of the game
 
-**Uninstall:** delete the folder `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\unpacked\cherrier_rally2`.
+This way needs Windows. [Download the repository](https://github.com/xapraillet-pixel/cherrier-vivace-rally2/archive/refs/heads/main.zip), extract it, close BeamNG.drive and double-click **`install.bat`**. If Windows shows a blue warning, it is because the file is not signed: click *More info*, then *Run anyway*. You can open `installer/install.ps1` in Notepad to read what it does.
 
-### If it does not work
+The installer reads the parts adapted from the game out of your copy, applies our changes and puts the finished car in `mods\unpacked\cherrier_rally2`. It never changes the game's own files and needs no administrator rights. Do not keep both the ZIP and this folder.
 
 | Message | What to do |
 |---|---|
@@ -85,6 +81,8 @@ Found something else? Open an issue: say what you were doing, and add a screensh
 ## Rights
 
 Our own work: all rights reserved for now. No licence has been chosen yet.
+
+The ready-made ZIP in the Releases contains parts rebuilt from the game's own Vivace. Those parts belong to BeamNG GmbH.
 
 BeamNG.drive, the Cherrier Vivace and all original game content belong to BeamNG GmbH. The Cherrier emblem and the
 fictional sponsor logos on the liveries (Oilex, Blastr, Dreid, Selecta and others) are redrawn from the game's artwork and also belong to BeamNG GmbH. This project
